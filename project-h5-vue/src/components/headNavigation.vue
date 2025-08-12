@@ -3,35 +3,35 @@
     <div class="top-nav">
       <div
         class="logo-box"
-        @mousedown="userMouseDown"
-        @mouseup="userMouseUp"
-        @mousemove="userMouseMove"
+        @touchstart="userMouseDown"
+        @touchend="userMouseUp"
+        @touchmove="userMouseMove"
       >
         <img class="logo" src="@/assets/image/public/logo.png" alt="logo" />
       </div>
 
       <nav class="nav-box">
-        <RouterLink class="nav-item activation" to="/">
+        <RouterLink class="nav-item" to="/">
           <img class="default-icon" src="@/assets/image/public/cashier-00.png" alt="" />
           <img class="activation-icon" src="@/assets/image/public/cashier-01.png" alt="" />
           收银</RouterLink
         >
-        <RouterLink class="nav-item" to="/">
+        <RouterLink class="nav-item" to="/q">
           <img class="default-icon" src="@/assets/image/public/backend-00.png" alt="" />
           <img class="activation-icon" src="@/assets/image/public/backend-01.png" alt="" />
           查交易</RouterLink
         >
-        <RouterLink class="nav-item" to="/">
+        <RouterLink class="nav-item" to="/w">
           <img class="default-icon" src="@/assets/image/public/shift-handover-00.png" alt="" />
           <img class="activation-icon" src="@/assets/image/public/shift-handover-01.png" alt="" />
           交班</RouterLink
         >
-        <RouterLink class="nav-item" to="/">
+        <RouterLink class="nav-item" to="/e">
           <img class="default-icon" src="@/assets/image/public/setup-00.png" alt="" />
           <img class="activation-icon" src="@/assets/image/public/setup-01.png" alt="" />
           设置</RouterLink
         >
-        <RouterLink class="nav-item" to="/">
+        <RouterLink class="nav-item" to="/r">
           <img class="default-icon" src="@/assets/image/public/more-00.png" alt="" />
           <img class="activation-icon" src="@/assets/image/public/more-01.png" alt="" />
           更多</RouterLink
@@ -40,8 +40,13 @@
     </div>
     <div class="more-operate">
       <div class="operate">
-        <img class="default-icon" src="@/assets/image/public/backend-00.png" alt="" />
-        <img class="activation-icon" src="@/assets/image/public/backend-01.png" alt="" />
+        <img
+          @click="openBrowser"
+          class="default-icon"
+          src="@/assets/image/public/backend-00.png"
+          alt=""
+        />
+        <!-- <img class="activation-icon" src="@/assets/image/public/backend-01.png" alt="" /> -->
         后台
       </div>
     </div>
@@ -66,11 +71,16 @@ const userMouseUp = (e) => {
 const userMouseMove = (e) => {
   mouseMove(e)
 }
+
+// 打开浏览器
+const openBrowser = () => {
+  window.electronAPI.openBrowser('https://www.baidu.com/')
+}
 </script>
 
 <style lang="scss" scoped>
 .head-navigation {
-  width: 120px;
+  width: 110px;
   height: 100vh;
   box-sizing: border-box;
   padding: 0 5px 15px 5px;
@@ -112,8 +122,17 @@ const userMouseMove = (e) => {
         border-radius: 5px;
         position: relative;
         font-size: 14px;
-        &.activation {
+        margin-bottom: 5px;
+        &:hover {
+          text-decoration: none;
+          background-color: var(--default-background-light-colour);
+        }
+        .activation-icon {
+          display: none;
+        }
+        &.router-link-active {
           background-color: var(--menu-activation-color);
+          color: #fff;
           &:before {
             content: '';
             position: absolute;
@@ -125,13 +144,18 @@ const userMouseMove = (e) => {
             transform: translateY(-50%) rotate(45deg);
             z-index: 0;
           }
+          .default-icon {
+            display: none;
+          }
+          .activation-icon {
+            display: block;
+          }
         }
         .default-icon,
         .activation-icon {
-          width: 30px;
-          height: 30px;
-          display: block;
-          margin-bottom: 10px;
+          width: 25px;
+          height: 25px;
+          margin-bottom: 5px;
         }
       }
     }
@@ -147,6 +171,7 @@ const userMouseMove = (e) => {
       padding: 10px;
       position: relative;
       font-size: 14px;
+      cursor: pointer;
       .default-icon,
       .activation-icon {
         width: 30px;

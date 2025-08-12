@@ -1,9 +1,9 @@
 <template>
   <div
     class="status-bar"
-    @mousedown="userMouseDown"
-    @mouseup="userMouseUp"
-    @mousemove="userMouseMove"
+    @touchstart="userMouseDown"
+    @touchend="userMouseUp"
+    @touchmove="userMouseMove"
   >
     <div class="before">
       <div class="shop">
@@ -22,7 +22,7 @@
       </div>
     </div>
     <div class="after">
-      <div class="operate" @mousedown.stop @mouseup.stop @mousemove.stop>
+      <div class="operate" @touchstart.stop @touchend.stop @touchmove.stop>
         <img
           @click="printOperate"
           class="operate-but"
@@ -32,13 +32,13 @@
         <img class="operate-but" src="@/assets/image/public/storage-icon.png" alt="" />
         <img class="operate-but" src="@/assets/image/public/help-icon.png" alt="" />
         <img
-          v-if="isLine"
-          class="operate-but"
+          class="operate-but readonly"
+          :class="{ flicker: !isLine }"
           src="@/assets/image/public/network-icon.png"
           alt=""
         />
       </div>
-      <div class="win-operate" @mousedown.stop @mouseup.stop @mousemove.stop>
+      <div class="win-operate" @touchstart.stop @touchend.stop @touchmove.stop>
         <el-icon @click="windowMin" class="operate-icon" size="14"><SemiSelect /></el-icon>
         <el-icon @click="windowMax" class="operate-icon" size="14"><CopyDocument /></el-icon>
         <el-icon @click="windowClose" class="operate-icon" size="14"><CloseBold /></el-icon>
@@ -191,7 +191,7 @@ onMounted(() => {
       }
     }
     .staff {
-      display: flex;
+      display: block;
       font-size: 14px;
       font-weight: bold;
       white-space: nowrap; /* 不换行 */
@@ -201,8 +201,9 @@ onMounted(() => {
     }
     .date {
       display: flex;
+      justify-content: flex-end;
       align-items: center;
-      width: calc(33.333% - 15px);
+      margin-right: -15%;
       flex-shrink: 0;
       .time {
         font-size: 14px;
@@ -213,7 +214,7 @@ onMounted(() => {
       .date-info {
         font-size: 12px;
         font-weight: normal;
-        zoom: 0.7;
+        zoom: 0.65;
         li {
           white-space: nowrap; /* 不换行 */
         }
@@ -233,6 +234,23 @@ onMounted(() => {
         height: 15px;
         margin-left: 20px;
         cursor: pointer;
+        &.readonly {
+          cursor: auto;
+        }
+        &.flicker {
+          animation: flicker 0.8s infinite;
+          @keyframes flicker {
+            0% {
+              opacity: 1;
+            }
+            50% {
+              opacity: 0.2;
+            }
+            100% {
+              opacity: 1;
+            }
+          }
+        }
       }
     }
     .win-operate {

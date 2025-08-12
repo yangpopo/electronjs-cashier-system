@@ -13,10 +13,9 @@ const mouseMoveData = {
 * @returns 无返回值
 */
 export const mouseDown = (e) => {
-  if (e.button !== 0) return // 仅左键触发
   isMouseDown = true
-  mouseMoveData.x = e.clientX
-  mouseMoveData.y = e.clientY
+  mouseMoveData.x = e.changedTouches[0].clientX
+  mouseMoveData.y = e.changedTouches[0].clientY
   window.electronAPI.startDrag()
 }
 
@@ -34,13 +33,20 @@ export const mouseUp = (e) => {
   }
 }
 
+// 鼠标移动事件处理函数
 export const mouseMove = (e) => {
   if (isMouseDown) {
     if (!isMouseDown) return
     const offset = {
-      x: e.clientX - mouseMoveData.x,
-      y: e.clientY - mouseMoveData.y,
+      x: e.changedTouches[0].clientX - mouseMoveData.x,
+      y: e.changedTouches[0].clientY - mouseMoveData.y,
     }
     window.electronAPI.moveDrag(offset)
   }
+}
+
+
+// 鼠标移动事件处理函数
+export const stringCovering = (data, coveringQuantity = 2, coveringStr = '0') => {
+  return data.toString().padStart(coveringQuantity, coveringStr)
 }

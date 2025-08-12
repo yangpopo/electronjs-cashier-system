@@ -10,5 +10,5 @@ contextBridge.exposeInMainWorld('electronAPI', {
   endDrag: () => ipcRenderer.send('drag-end'), // 拖拽结束事件
   pageMountedComplete: () => ipcRenderer.send('page-mounted-complete'), // 页面加载完成事件
   print: (content) => ipcRenderer.send('print-content', content), // 打印内容事件
-
+  openBrowser: (url) => ipcRenderer.send('open-browser', url), // 打开浏览器事件
 })

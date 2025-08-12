@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, Tray, screen, ipcMain } = require('electron')
+const { app, BrowserWindow, Menu, screen, ipcMain, shell  } = require('electron')
 // const { onWindowDrag } = require('electron-drag/electron')
 const path = require("path")
 
@@ -28,7 +28,7 @@ const createWindow = () => {
 
   // 主要窗口函数
   const mainWindow = new BrowserWindow({
-    title: "Electron + Vue3", // 否则会显示在标题栏上
+    title: "收银管理系统", // 否则会显示在标题栏上
     frame: false, // 隐藏窗口边框和标题栏
     webPreferences: {
       contextIsolation: true, // 启用上下文隔离，防止渲染进程泄漏敏感数据到主进程
@@ -36,23 +36,29 @@ const createWindow = () => {
       // nodeIntegration: true, 
     },
     width: 1000,
-    height: 800,
+    height: 700,
     // 设置窗口尺寸为屏幕工作区尺寸
     // width: screen.getPrimaryDisplay().workAreaSize.width,
     // height: screen.getPrimaryDisplay().workAreaSize.height,
     // 设置最小尺寸
     minWidth: 1000,
-    minHeight: 800,
+    minHeight: 700,
     show: false,
     // 在根目录中新建 build 文件夹存放图标等文件
     icon: path.resolve(__dirname, "./static/image/icon.ico"),
   })
 
+  // 以便在开发者工具中查看触摸事件等
+  mainWindow.webContents.debugger.attach('1.3');
+  mainWindow.webContents.debugger.sendCommand('Emulation.setTouchEmulationEnabled', {
+    enabled: true,
+    configuration: 'mobile'
+  });
+  mainWindow.webContents.debugger.sendCommand('Emulation.setEmitTouchEventsForMouse', {
+    enabled: true
+  });
 
   // 开发环境下，打开开发者工具。
-  
-
-
   if (!isPackaged) {
     mainWindow.webContents.openDevTools();
   }
@@ -127,6 +133,10 @@ const createWindow = () => {
   ipcMain.on('drag-end', () => {
     isDragging = false
     startPosition = null
+  })
+
+  ipcMain.on('open-browser', ($event, url) => {
+    shell.openExternal(url)
   })
 
 }

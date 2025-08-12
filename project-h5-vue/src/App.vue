@@ -23,7 +23,16 @@ onMounted(() => {
   display: flex;
   background-color: var(--page-background-color);
   .container {
-    width: calc(100vw - 120px);
+    width: calc(100vw - 110px);
+    height: 100vh;
+  }
+  .main {
+    width: 100%;
+    height: calc(100vh - 50px);
+    box-sizing: border-box;
+    padding-left: 20px;
+    padding-right: 10px;
+    padding-bottom: 10px;
   }
 }
 </style>
