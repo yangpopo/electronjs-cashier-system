@@ -1,0 +1,193 @@
+body,
+textarea,
+input,
+select,
+option {
+  font-size: 14px;
+  color: #333;
+  font-family: 'Hiragino Sans GB', 'Microsoft Yahei', tahoma, arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 100%;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote,
+ol,
+ul,
+dl,
+dd,
+p,
+textarea,
+input,
+select,
+option,
+form {
+  margin: 0;
+}
+ol,
+ul,
+textarea,
+input,
+option,
+th,
+td {
+  padding: 0;
+}
+table {
+  border-collapse: collapse;
+}
+li {
+  list-style-type: none;
+}
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+menu,
+nav,
+section {
+  display: block;
+}
+.clearfix:after {
+  content: '.';
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+.clearfix {
+  *zoom: 1;
+}
+.clear {
+  clear: both;
+  height: 0;
+  overflow: hidden;
+}
+a {
+  text-decoration: none;
+  color: #333;
+}
+a,
+textarea,
+input,
+select {
+  outline: none;
+}
+textarea {
+  overflow: auto;
+  resize: none;
+}
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+}
+.img img {
+  display: block;
+}
+a img {
+  border: none;
+}
+//.z-index {
+//  position: fixed;
+//  _position: absolute;
+//  z-index: 999;
+//  display: none;
+//  overflow: hidden;
+//}
+.pr {
+  position: relative;
+}
+.pa {
+  position: absolute;
+}
+.fl {
+  float: left;
+}
+.fr {
+  float: right;
+}
+a:hover {
+  text-decoration: underline;
+}
+.m {
+  margin: 0 auto;
+  width: 1200px;
+  padding: 0 40px;
+}
+.mt {
+  margin-top: 15px;
+}
+.hide {
+  display: none;
+}
+.show {
+  display: block;
+}
+/**
+  去ie10 小X
+  */
+::-ms-clear {
+  display: none;
+}
+::-ms-reveal {
+  display: none;
+}
+/**
+   placeholder color更改
+  */
+::-webkit-input-placeholder {
+  /* WebKit browsers */
+  color: #ccc;
+}
+:-moz-placeholder {
+  /* Mozilla Firefox 4 to 18 */
+  color: #ccc;
+}
+::-moz-placeholder {
+  /* Mozilla Firefox 19+ */
+  color: #ccc;
+}
+:-ms-input-placeholder {
+  /* Internet Explorer 10+ */
+  color: #ccc;
+}
+[v-cloak] {
+  display: none;
+}
+
+:root {
+  --page-background-color: rgba(246, 248, 249, 1); // 页面背景颜色
+  --page-main-color: #fff; // 页面主体颜色
+  --font-default-color: rgba(56, 56, 56, 1); // 字体颜色
+  --font-increase-color: rgba(0, 0, 0, 1); // 字体加深颜色
+  --font-secondary-color: rgba(51, 51, 51, 1); // 字体次要颜色
+  --font-activation-color: rgba(42, 130, 228, 1); //  激活字体颜色
+  --font-activation-reverse-color: #fff; //  激活字体反颜色
+  --menu-default-color: #fff; // 菜单默认颜色
+  --menu-activation-color: rgba(42, 130, 228, 1); // 菜单激活颜色
+  --warn-color: rgba(255, 87, 51, 1); // 警告颜色
+  --default-background-color: rgba(42, 130, 228, 1); // 默认背景颜色
+  --default-background-light-colour: rgba(222, 237, 255, 1); // 默认背景颜色浅色系
+  --input-default-background-colour: rgba(246, 249, 249, 1); // 输入框默认背景颜色浅色系
+  --focus-colour: rgba(222, 237, 255, 1); // 聚焦颜色
+  --border-default-color: rgba(229, 229, 229, 1); // 边框默认颜色
+  --border-activation-color: rgba(42, 130, 228, 1); // 边框激活颜色
+}

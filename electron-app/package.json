@@ -1,0 +1,48 @@
+{
+  "name": "electron-app",
+  "description": "收银管理系统",
+  "author": "喵喵喵",
+  "version": "1.0.0",
+  "main": "./electron/main.js",
+  "scripts": {
+    "electron:dev": "chcp 65001 && electron .",
+    "electron:build": "electron-builder"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.electronic.electro-app",
+    "productName": "收银管理系统",
+    "copyright": "Copyright © year ${author}",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "app-build"
+    },
+    "win": {
+      "icon": "./electron/static/image/cover.png",
+      "artifactName": "${productName}-${version}-windows-amd64.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "electron-drag": "^2.0.0"
+  }
+}
