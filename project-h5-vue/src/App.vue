@@ -14,7 +14,11 @@ import statusBar from '@/components/statusBar.vue'
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  window.electronAPI.pageMountedComplete()
+  try {
+    window.electronAPI.pageMountedComplete() // 页面加载完成
+  } catch (error) {
+    console.log(error)
+  }
 })
 </script>
 
@@ -22,17 +26,19 @@ onMounted(() => {
 #app {
   display: flex;
   background-color: var(--page-background-color);
-  .container {
-    width: calc(100vw - 110px);
-    height: 100vh;
-  }
-  .main {
-    width: 100%;
-    height: calc(100vh - 50px);
-    box-sizing: border-box;
-    padding-left: 20px;
-    padding-right: 10px;
-    padding-bottom: 10px;
-  }
+}
+</style>
+<style lang="scss" scoped>
+.container {
+  width: calc(100vw - 110px);
+  height: 100vh;
+}
+.main {
+  width: 100%;
+  height: calc(100vh - 50px);
+  box-sizing: border-box;
+  padding-left: 20px;
+  padding-right: 10px;
+  padding-bottom: 10px;
 }
 </style>

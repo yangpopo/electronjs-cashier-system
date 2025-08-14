@@ -31,13 +31,13 @@
 </template>
 
 <script setup>
-import shoppingCartGoods from './shoppingCartGoods.vue'
+import shoppingCartGoods from '../../../components/shoppingCartGoods.vue'
 import { ref, reactive, onMounted } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
 const sumStore = useCashierStore()
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .shopping-cart {
   width: 100%;
   height: 100%;
@@ -96,8 +96,9 @@ const sumStore = useCashierStore()
     font-weight: bold;
     display: flex;
     box-sizing: border-box;
-    padding: 12px 15px;
+    padding: 12px 25px 12px 15px;
     white-space: nowrap;
+    user-select: none;
     .name {
       width: 55%;
       box-sizing: border-box;
@@ -119,6 +120,7 @@ const sumStore = useCashierStore()
     overflow-y: auto;
     box-sizing: border-box;
     margin-bottom: 10px;
+    user-select: none;
   }
   .count-box {
     width: calc(100% - 30px);

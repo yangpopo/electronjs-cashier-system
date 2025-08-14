@@ -9,6 +9,7 @@
       <div class="name">序号/商品名称</div>
       <div class="number">18*1.5<span class="unit">kg</span></div>
       <div class="subtotal">0.5</div>
+      <span class="gift-tag">赠</span>
     </div>
     <ul class="goods-details-list">
       <li v-for="value in 2" :key="value">
@@ -37,11 +38,11 @@ const selectedCurrentGoods = () => {
 }
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .shopping-cart-goods {
   width: 100%;
   box-sizing: border-box;
-  padding: 0 15px 15px 15px;
+  padding: 0 25px 15px 15px;
   background-color: var(--page-main-color);
   border-bottom: 1px solid var(--border-default-color);
   &.selected {
@@ -54,6 +55,7 @@ const selectedCurrentGoods = () => {
     display: flex;
     box-sizing: border-box;
     padding: 12px 0;
+    position: relative;
     .index {
       width: 20px;
       box-sizing: border-box;
@@ -93,6 +95,23 @@ const selectedCurrentGoods = () => {
       box-sizing: border-box;
       text-align: right;
       flex-shrink: 0;
+    }
+    .gift-tag {
+      position: absolute;
+      background-color: var(--warn-color);
+      box-sizing: border-box;
+      color: var(--font-reverse-color);
+      border-radius: var(--border-small-radius);
+      font-size: 12px;
+      font-weight: normal;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      zoom: 0.7;
+      top: 20px;
+      right: -25px;
     }
   }
   .goods-details-list {

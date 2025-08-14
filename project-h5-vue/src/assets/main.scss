@@ -183,6 +183,8 @@ a:hover {
   --font-default-color: rgba(56, 56, 56, 1); // 字体颜色
   --font-increase-color: rgba(0, 0, 0, 1); // 字体加深颜色
   --font-secondary-color: rgba(51, 51, 51, 1); // 字体次要颜色
+  --font-light-colour: rgba(85, 85, 85, 1); // 字体次要颜色
+  --font-pole-light-colour: rgba(153, 153, 153, 1); // 字体次要颜色
   --font-activation-color: rgba(42, 130, 228, 1); //  激活字体颜色
   --font-activation-reverse-color: #fff; //  激活字体反颜色
   --menu-default-color: #fff; // 菜单默认颜色
@@ -200,4 +202,5 @@ a:hover {
   --border-big-radius: 10px; // 边框圆角大小-大
   --border-centre-radius: 5px; // 边框圆角大小-中
   --border-small-radius: 3px; // 边框圆角大小-小
+  --popup-background-color: rgba(0, 0, 0, 0.3); // 弹出层背景颜色
 }

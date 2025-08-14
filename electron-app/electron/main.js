@@ -35,14 +35,14 @@ const createWindow = () => {
       preload: path.join(__dirname, './static/js/preload.js')
       // nodeIntegration: true, 
     },
-    width: 1000,
-    height: 700,
+    width: 1600,
+    height: 800,
     // 设置窗口尺寸为屏幕工作区尺寸
     // width: screen.getPrimaryDisplay().workAreaSize.width,
     // height: screen.getPrimaryDisplay().workAreaSize.height,
     // 设置最小尺寸
-    minWidth: 1000,
-    minHeight: 700,
+    minWidth: 1600,
+    minHeight: 800,
     show: false,
     // 在根目录中新建 build 文件夹存放图标等文件
     icon: path.resolve(__dirname, "./static/image/icon.ico"),
