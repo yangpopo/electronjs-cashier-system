@@ -16,11 +16,7 @@
             <div class="extend">
               <slot name="extend"></slot>
             </div>
-            <el-icon
-              class="close-but"
-              size="20"
-              color="rgba(153, 153, 153, 1)"
-              @click="isShow = false"
+            <el-icon class="close-but" size="20" color="rgba(153, 153, 153, 1)" @click="popupClose"
               ><Close
             /></el-icon>
           </div>
@@ -53,7 +49,12 @@ const editShoppingCartPopup = ref(null) // 弹出层容器
 
 const emit = defineEmits(['popupClose'])
 
-const isShow = ref(true) // 是否显示弹出层
+const isShow = ref(false) // 是否显示弹出层
+
+const popupClose = () => {
+  emit('popupClose')
+  isShow.value = false
+}
 
 defineExpose({ isShow })
 </script>

@@ -107,7 +107,12 @@
       <batchOption />
     </editShoppingCartPopup>
 
-    <containerPopup containerWidth="900" containerHeight="600">
+    <containerPopup
+      ref="pickUpOrderOptionPopup"
+      containerWidth="900"
+      containerHeight="600"
+      @popupClose="initOptionSelected"
+    >
       <template #title>
         <div class="pickup-order-title">
           <div class="title">取单</div>
@@ -122,7 +127,11 @@
           alt=""
       /></template>
       <template #container>
-        <pickUpOrderOption />
+        <pickUpOrderOption
+          @cancel="pickUpOrderCancel"
+          @delete="pickUpOrderDelete"
+          @complete="pickUpOrderComplete"
+        />
       </template>
     </containerPopup>
   </div>
@@ -148,6 +157,7 @@ const weightModifyOptionPopup = ref(null) // 重量数量修改选项弹窗
 const priceAdjustmentOptionPopup = ref(null) // 重量数量修改选项弹窗
 const couponOptionPopup = ref(null) // 优惠券选项弹窗
 const batchOptionPopup = ref(null) // 优惠券选项弹窗
+const pickUpOrderOptionPopup = ref(null) // 优惠券选项弹窗
 // 选中操作选项
 const selectedOption = (data) => {
   closeAllPopup()
@@ -167,15 +177,20 @@ const selectedOption = (data) => {
     case 'pickUpOrderOption':
       batchOptionPopup.value.isShow = true
       break
+    case 'registrationOption':
+      pickUpOrderOptionPopup.value.isShow = true
+      break
   }
   currentEditOption.value = data
 }
 
 const closeAllPopup = () => {
+  currentEditOption.value = null
   weightModifyOptionPopup.value.isShow = false
   priceAdjustmentOptionPopup.value.isShow = false
   couponOptionPopup.value.isShow = false
   batchOptionPopup.value.isShow = false
+  pickUpOrderOptionPopup.value.isShow = false
 }
 
 // 初始化选中操作选项
@@ -202,6 +217,22 @@ const priceAdjustmentComplete = (data) => {
 
 const couponComplete = (data) => {
   couponOptionPopup.value.isShow = false
+}
+
+const pickUpOrderCancel = () => {
+  console.log('取消')
+  closeAllPopup()
+}
+// 取单删除操作
+const pickUpOrderDelete = () => {
+  console.log('删除')
+  closeAllPopup()
+}
+
+// 取单完成操作
+const pickUpOrderComplete = (data) => {
+  console.log('完成')
+  closeAllPopup()
 }
 
 // 打印功能

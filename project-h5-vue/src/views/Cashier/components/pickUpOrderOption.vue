@@ -21,9 +21,26 @@
         </ul>
       </div>
     </div>
-    <div class="pickup-order-details"></div>
+    <el-table
+      class="pickup-order-details"
+      :data="tableData"
+      border
+      style="width: 100%"
+      show-overflow-tooltip
+    >
+      <el-table-column type="index" width="80" label="序号" align="center" />
+      <el-table-column prop="date" label="商品名称" align="center" width="180" />
+      <el-table-column prop="name" label="数量" align="center" width="180" />
+      <el-table-column prop="name" label="单位" align="center" width="180" />
+      <el-table-column prop="name" label="售价" align="center" width="180" />
+      <el-table-column prop="address" label="小计" align="center" width="180" />
+    </el-table>
   </div>
-  <div class="operate-box">54545454</div>
+  <div class="operate-box">
+    <div class="but cancel" @click="pickUpOrderCancel">取消(Esc)</div>
+    <div class="but delete" @click="pickUpOrderDelete">删除(Del)</div>
+    <div class="but confirm" @click="pickUpOrderConfirm">取单(Ent)</div>
+  </div>
 </template>
 
 <script setup>
@@ -33,12 +50,120 @@ const sumStore = useCashierStore()
 
 const weightValue = ref('') // 重量值
 
-const emit = defineEmits(['complete'])
+const emit = defineEmits(['cancel', 'delete', 'complete'])
 
 const currentPickupOrderIndex = ref(0) // 当前选中的挂单索引
 const pickupOrderSelected = (index) => {
   currentPickupOrderIndex.value = index
 }
+
+const tableData = [
+  {
+    date: '2016-05-03',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-02',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-04',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles',
+  },
+]
+
+const eventKeydown = (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    console.log('取消')
+    emit('cancel')
+  } else if (event.key === 'Delete') {
+    event.preventDefault()
+    console.log('删除挂单')
+    emit('delete')
+  } else if (event.key === 'Enter') {
+    event.preventDefault()
+    console.log('取单')
+    emit('complete')
+  }
+}
+
+// 取单取消
+const pickUpOrderCancel = () => {
+  emit('cancel')
+}
+
+// 取单确认
+const pickUpOrderDelete = () => {
+  emit('delete')
+}
+
+// 取单确认
+const pickUpOrderConfirm = () => {
+  emit('complete')
+}
+
+onMounted(() => {
+  // 绑定键盘事件
+  window.addEventListener('keydown', eventKeydown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', eventKeydown)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -49,11 +174,13 @@ const pickupOrderSelected = (index) => {
   display: flex;
   justify-content: flex-start;
   align-items: stretch;
-  overflow-y: auto;
   margin-bottom: 10px;
   .pickup-order-list {
     width: 280px;
     margin-right: 10px;
+    flex-shrink: 0;
+    height: calc(100%);
+    overflow-y: auto;
     .pickup-order-item {
       width: 100%;
       box-sizing: border-box;
@@ -120,6 +247,41 @@ const pickupOrderSelected = (index) => {
   }
   .pickup-order-details {
     width: calc(100% - 310px);
+    height: calc(100%);
+    overflow-y: auto;
+    border: 1px solid var(--border-activation-color);
+    border-radius: var(--border-big-radius);
+  }
+  :deep(.el-table--border th.el-table__cell) {
+    color: var(--font-increase-color);
+  }
+}
+.operate-box {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding: 10px 0 0 0;
+  .but {
+    font-size: 14px;
+    box-sizing: border-box;
+    border-radius: var(--border-centre-radius);
+    padding: 8px 15px;
+    margin-left: 15px;
+    user-select: none;
+    cursor: pointer;
+    &.cancel {
+      color: var(--font-increase-color);
+      border: 1px solid var(--border-default-color);
+    }
+    &.delete {
+      color: var(--font-reverse-color);
+      background-color: var(--warn-color);
+    }
+    &.confirm {
+      color: var(--font-reverse-color);
+      background-color: var(--default-background-color);
+    }
   }
 }
 </style>

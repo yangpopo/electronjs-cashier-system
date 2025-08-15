@@ -93,7 +93,7 @@ const createWindow = async () => {
   // 使用 loadFile 加载 electron/index.html 文件
   // mainWindow.loadFile("./electron/index.html");
   // 3004 改为你 Vue 项目的端口号
-  mainWindow.loadURL("http://localhost:5173/");
+  mainWindow.loadURL("http://192.168.0.157:5173/");
 
 
   // 页面加载完成事件

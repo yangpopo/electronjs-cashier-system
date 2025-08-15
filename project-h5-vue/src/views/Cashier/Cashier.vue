@@ -23,7 +23,6 @@ const sumStore = useCashierStore()
   box-sizing: border-box;
   display: flex;
   .shopping-cart-box {
-    // width: 40%;
     width: 380px;
     margin-right: 15px;
     flex-shrink: 0;

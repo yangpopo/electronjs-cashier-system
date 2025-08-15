@@ -25,16 +25,38 @@
         <dt>共计5件，合计￥<em>50.83</em></dt>
         <dd>优惠减:<span class="price">￥0.00</span><span class="details-but">明细</span></dd>
       </dl>
-      <div class="settlement-but">结账(Ent)</div>
+      <div class="settlement-but" @click="checkout">结账(Ent)</div>
     </div>
+    <shoppingCartPaymentPopup ref="shoppingCartPaymentPopupRef" />
   </div>
 </template>
 
 <script setup>
-import shoppingCartGoods from '../../../components/shoppingCartGoods.vue'
-import { ref, reactive, onMounted } from 'vue'
+import shoppingCartGoods from '@/components/shoppingCartGoods.vue'
+import shoppingCartPaymentPopup from './shoppingCartPaymentPopup.vue'
+import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
 const sumStore = useCashierStore()
+
+const shoppingCartPaymentPopupRef = ref(null)
+const eventKey = (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    if (!shoppingCartPaymentPopupRef.value.isShow) {
+      shoppingCartPaymentPopupRef.value.isShow = true
+    }
+  }
+}
+
+const checkout = () => {
+  shoppingCartPaymentPopupRef.value.isShow = true
+}
+onMounted(() => {
+  window.addEventListener('keydown', eventKey)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', eventKey)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -168,6 +190,8 @@ const sumStore = useCashierStore()
       height: 45px;
       line-height: 45px;
       border-radius: 50px;
+      cursor: pointer;
+      user-select: none;
     }
   }
 }
