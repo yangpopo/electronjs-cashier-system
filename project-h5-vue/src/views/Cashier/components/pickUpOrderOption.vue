@@ -21,13 +21,7 @@
         </ul>
       </div>
     </div>
-    <el-table
-      class="pickup-order-details"
-      :data="tableData"
-      border
-      style="width: 100%"
-      show-overflow-tooltip
-    >
+    <el-table class="pickup-order-details" :data="tableData" border>
       <el-table-column type="index" width="80" label="序号" align="center" />
       <el-table-column prop="date" label="商品名称" align="center" width="180" />
       <el-table-column prop="name" label="数量" align="center" width="180" />

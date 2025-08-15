@@ -27,7 +27,7 @@
       </dl>
       <div class="settlement-but" @click="checkout">结账(Ent)</div>
     </div>
-    <shoppingCartPaymentPopup ref="shoppingCartPaymentPopupRef" />
+    <shoppingCartPaymentPopup ref="shoppingCartPaymentPopupRef" @cancel="paymentCancel" />
   </div>
 </template>
 
@@ -57,6 +57,10 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', eventKey)
 })
+
+const paymentCancel = () => {
+  shoppingCartPaymentPopupRef.value.isShow = false
+}
 </script>
 
 <style lang="scss" scoped>

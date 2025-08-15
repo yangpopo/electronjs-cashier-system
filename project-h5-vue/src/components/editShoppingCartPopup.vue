@@ -44,6 +44,7 @@ const popupSize = reactive({
 })
 
 const eventWinResize = () => {
+  if (!isShow.value) return
   const winSize = {
     width: window.innerWidth,
     height: window.innerHeight,
