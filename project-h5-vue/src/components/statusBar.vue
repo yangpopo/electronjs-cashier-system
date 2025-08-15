@@ -80,7 +80,9 @@ const userMouseMove = (e) => {
   mouseMove(e)
 }
 
-const htmlContent = `
+// 打印功能
+const printOperate = () => {
+  const htmlContent = `
     <!DOCTYPE html>
     <html>
     <head>
@@ -111,8 +113,6 @@ const htmlContent = `
       </div>
     </body>
     </html>`
-// 打印功能
-const printOperate = () => {
   window.electronAPI.print(htmlContent)
 }
 

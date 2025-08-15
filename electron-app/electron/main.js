@@ -1,9 +1,38 @@
-const { app, BrowserWindow, Menu, screen, ipcMain, shell  } = require('electron')
-// const { onWindowDrag } = require('electron-drag/electron')
+const { app, BrowserWindow, Menu, screen, ipcMain, shell, protocol } = require('electron')
 const path = require("path")
+const fs = require('fs')
+const fsPromises = require('fs').promises;
+const https = require('https')
+const url = require('url')
+const net = require('net')
 
 // 是否是生产环境
 const isPackaged = app.isPackaged
+
+
+// 设置全局默认保存目录
+let defaultSavePath = ''
+
+if (!isPackaged) {
+  defaultSavePath = path.join(__dirname, '/MyAppFiles')
+} else {
+  defaultSavePath = path.join(path.dirname(app.getPath('exe')), '/MyAppFiles')
+}
+console.log(defaultSavePath)
+
+
+protocol.registerSchemesAsPrivileged([{
+  scheme: 'file',
+  privileges: {
+    standard: true,
+    secure: true,
+    supportFetchAPI: true,
+    corsEnabled: true
+  }
+}])
+
+
+
 
 let isDragging = false // 拖拽状态标记
 
@@ -11,7 +40,7 @@ let isDragging = false // 拖拽状态标记
 // 禁止显示默认菜单
 Menu.setApplicationMenu(null);
 
-const createWindow = () => {
+const createWindow = async () => {
   // 启动窗口函数
   const splashWindow = new BrowserWindow({
     width: 800,
@@ -25,15 +54,13 @@ const createWindow = () => {
   splashWindow.loadFile("./electron/splash.html")
   splashWindow.show();
 
-
   // 主要窗口函数
   const mainWindow = new BrowserWindow({
     title: "收银管理系统", // 否则会显示在标题栏上
     frame: false, // 隐藏窗口边框和标题栏
     webPreferences: {
       contextIsolation: true, // 启用上下文隔离，防止渲染进程泄漏敏感数据到主进程
-      preload: path.join(__dirname, './static/js/preload.js')
-      // nodeIntegration: true, 
+      preload: path.join(__dirname, './static/js/preload.js'),
     },
     width: 1600,
     height: 800,
@@ -63,16 +90,17 @@ const createWindow = () => {
     mainWindow.webContents.openDevTools();
   }
 
+  // 使用 loadFile 加载 electron/index.html 文件
+  // mainWindow.loadFile("./electron/index.html");
+  // 3004 改为你 Vue 项目的端口号
   mainWindow.loadURL("http://localhost:5173/");
 
 
   // 页面加载完成事件
   ipcMain.on('page-mounted-complete', () => {
-    // 使用 loadFile 加载 electron/index.html 文件
-    // mainWindow.loadFile("./electron/index.html");
-    // 3004 改为你 Vue 项目的端口号
     splashWindow.destroy() // 销毁启动窗口
     mainWindow.show()
+    getPrinterList()  // 获取打印机列表
   })
 
   ipcMain.on('window-min', () => {
@@ -91,20 +119,29 @@ const createWindow = () => {
     mainWindow.close()
   })
 
-  ipcMain.on('print-content', ($event, content) => {
-    const printWindow = new BrowserWindow({
-      show: false,
-      webPreferences: { nodeIntegration: true }
-    })
+  // 打印
+  const printWindow = new BrowserWindow({
+    show: false,
+    webPreferences: { nodeIntegration: true }
+  })
+  // 获取打印机列表
+  const getPrinterList = async () => {
+    const printerList = await printWindow.webContents.getPrintersAsync()
+    mainWindow.webContents.send('get-printer-list', printerList)
+    // console.log('打印机列表:', printerList);
+  }
 
+
+  // 打印内容事件处理函数
+  ipcMain.on('print-content', ($event, content) => {
     printWindow.loadURL(`data:text/html;charset=utf-8, ${encodeURIComponent(content)}`)
-  
     printWindow.webContents.on('did-finish-load', () => {
       printWindow.webContents.print({
         silent: true,
-        printBackground: true
+        printBackground: true,
+        deviceName: 'Microsoft Print to PDF' // 打印机名称，根据实际情况修改
       }, (success) => {
-        printWindow.close()
+        printWindow.hide()
       })
     })
   })
@@ -135,8 +172,34 @@ const createWindow = () => {
     startPosition = null
   })
 
+  // 打开浏览器事件处理函数
   ipcMain.on('open-browser', ($event, url) => {
     shell.openExternal(url)
+  })
+
+  // 文件下载事件处理函数
+  ipcMain.handle('download-file', async (_, { url, defaultFilename }) => {
+    try {
+      await ensureDirExists(defaultSavePath)
+      const filePath = defaultSavePath + '\\' + defaultFilename // 保存路径和文件名
+
+
+      // 下载文件并保存
+      const fileStream = fs.createWriteStream(filePath)
+      await new Promise((resolve, reject) => {
+        https.get(url, (response) => {
+          response.pipe(fileStream)
+          fileStream.on('finish', () => {
+            fileStream.close()
+            resolve(filePath)
+          })
+        }).on('error', reject)
+      })
+
+      return { status: 'success', savedPath: `atom:///${filePath}` }
+    } catch (error) {
+      return { status: 'error', message: error.message }
+    }
   })
 
 }
@@ -146,8 +209,6 @@ const createWindow = () => {
 app.whenReady().then(() => {
   createWindow()  // 创建窗口函数
 
-  
-
   // 窗口长度为0 说明创建窗口失败 重新创建
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -155,10 +216,45 @@ app.whenReady().then(() => {
     }
   })
 
-
+  // 监听窗口关闭事件，并退出应用
   // app.on('window-all-closed', () => {
   //   if (process.platform !== 'darwin') app.quit()
   // })
 
+  // 注册自定义协议处理函数
+  protocol.handle('atom', async (request) => {
+    const filePath = request.url.substring('atom:///'.length)
+    const absolutePath = path.join(filePath)
+    return new Response(fs.createReadStream(absolutePath))
+  });
+
 })
+
+
+// 确保目录存在，如果不存在则创建它
+async function ensureDirExists(fullPath) {
+  let normalizedPath = ''
+  try {
+    // 标准化路径处理跨平台斜杠问题
+    normalizedPath = path.normalize(fullPath);
+
+    // 检查目录是否存在
+    try {
+      await fsPromises.access(normalizedPath);
+      console.log(`[成功] 目录已存在: ${normalizedPath}`);
+      return true;
+    } catch (accessErr) {
+      if (accessErr.code === 'ENOENT') {
+        // 递归创建目录（包含所有父级目录）
+        await fsPromises.mkdir(normalizedPath, { recursive: true });
+        console.log(`[成功] 目录创建完成: ${normalizedPath}`);
+        return true;
+      }
+      throw accessErr;
+    }
+  } catch (error) {
+    console.error(`[失败] 目录操作异常: ${error.message}`);
+    throw new Error(`目录处理失败: ${error.message}--${normalizedPath}--${fullPath}`);
+  }
+}
 

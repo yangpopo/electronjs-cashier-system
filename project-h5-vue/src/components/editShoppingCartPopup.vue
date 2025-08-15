@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, onBeforeUnmount, defineExpose } from 'vue'
+import { ref, reactive, onMounted, onBeforeUnmount, defineExpose, nextTick, watch } from 'vue'
 
 const props = defineProps({
   title: {
@@ -54,14 +54,28 @@ const eventWinResize = () => {
 }
 
 onMounted(() => {
-  eventWinResize() // 初始化
   window.addEventListener('resize', eventWinResize)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('resize', eventWinResize)
 })
 
+const emit = defineEmits(['popupClose'])
+
 const isShow = ref(false) // 是否显示弹出层
+// 初始化弹出层大小
+watch(
+  () => isShow.value,
+  (val) => {
+    if (val) {
+      nextTick(() => {
+        eventWinResize() // 初始化
+      })
+    } else {
+      emit('popupClose')
+    }
+  },
+)
 
 defineExpose({ isShow })
 </script>
@@ -89,16 +103,16 @@ defineExpose({ isShow })
       right: 10px;
       cursor: pointer;
     }
-    .slot-container {
-      width: 100%;
-      height: 100%;
-      overflow-y: auto;
-    }
     .title {
       width: 100%;
       font-size: 14px;
       font-weight: bold;
       margin-bottom: 10px;
+    }
+    .slot-container {
+      width: 100%;
+      height: calc(100% - 30px);
+      overflow-y: auto;
     }
   }
 }

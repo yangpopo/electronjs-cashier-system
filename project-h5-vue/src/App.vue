@@ -16,6 +16,10 @@ import { onMounted } from 'vue'
 onMounted(() => {
   try {
     window.electronAPI.pageMountedComplete() // 页面加载完成
+    // 获取打印机列表
+    window.electronAPI.getPrinterList((data) => {
+      console.log('printerList', data)
+    })
   } catch (error) {
     console.log(error)
   }

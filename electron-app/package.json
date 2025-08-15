@@ -1,5 +1,5 @@
 {
-  "name": "electron-app",
+  "name": "cashier-management-system",
   "description": "收银管理系统",
   "author": "喵喵喵",
   "version": "1.0.0",
@@ -15,7 +15,8 @@
     "electron-builder": "^26.0.12"
   },
   "build": {
-    "appId": "com.electronic.electro-app",
+    "asar": false,
+    "appId": "com.electronic.cashier-management-system",
     "productName": "收银管理系统",
     "copyright": "Copyright © year ${author}",
     "files": [
@@ -43,6 +44,5 @@
     }
   },
   "dependencies": {
-    "electron-drag": "^2.0.0"
   }
 }

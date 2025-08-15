@@ -83,27 +83,62 @@
       </div>
     </div>
 
-    <editShoppingCartPopup ref="weightModifyOptionPopup" title="数量">
+    <editShoppingCartPopup
+      ref="weightModifyOptionPopup"
+      title="数量"
+      @popupClose="initOptionSelected"
+    >
       <weightModifyOption @complete="weightModifyComplete" />
     </editShoppingCartPopup>
 
-    <editShoppingCartPopup ref="priceAdjustmentOptionPopup" title="改价/打折">
+    <editShoppingCartPopup
+      ref="priceAdjustmentOptionPopup"
+      title="改价/打折"
+      @popupClose="initOptionSelected"
+    >
       <priceAdjustmentOption @complete="priceAdjustmentComplete" />
     </editShoppingCartPopup>
 
-    <editShoppingCartPopup ref="couponOptionPopup" title="优惠券">
+    <editShoppingCartPopup ref="couponOptionPopup" title="优惠券" @popupClose="initOptionSelected">
       <couponOption @complete="couponComplete" />
     </editShoppingCartPopup>
+
+    <editShoppingCartPopup ref="batchOptionPopup" title="批次" @popupClose="initOptionSelected">
+      <batchOption />
+    </editShoppingCartPopup>
+
+    <containerPopup containerWidth="900" containerHeight="600">
+      <template #title>
+        <div class="pickup-order-title">
+          <div class="title">取单</div>
+          <span class="tag">x2</span>
+        </div>
+      </template>
+      <template #extend
+        ><img
+          @click="printOperate"
+          class="pickup-order-print-but"
+          src="@/assets/image/public/printer-icon.png"
+          alt=""
+      /></template>
+      <template #container>
+        <pickUpOrderOption />
+      </template>
+    </containerPopup>
   </div>
 </template>
 
 <script setup>
 import editShoppingCartPopup from '@/components/editShoppingCartPopup.vue'
+import containerPopup from '@/components/containerPopup.vue'
 import weightModifyOption from './weightModifyOption.vue' // 重量数量修改选项组件
 import priceAdjustmentOption from './priceAdjustmentOption.vue' // 改价/打折选项组件
-import couponOption from './couponOption.vue' // 优惠券选项组件
+import pickUpOrderOption from './pickUpOrderOption.vue' // 改价/打折选项组件
 
-import { ref, reactive, onMounted } from 'vue'
+import couponOption from './couponOption.vue' // 优惠券选项组件
+import batchOption from './batchOption.vue' // 批次选项组件
+
+import { ref, reactive, onMounted, watch } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
 const sumStore = useCashierStore()
 
@@ -112,6 +147,7 @@ const currentEditOption = ref(null) // 当前选中的操作
 const weightModifyOptionPopup = ref(null) // 重量数量修改选项弹窗
 const priceAdjustmentOptionPopup = ref(null) // 重量数量修改选项弹窗
 const couponOptionPopup = ref(null) // 优惠券选项弹窗
+const batchOptionPopup = ref(null) // 优惠券选项弹窗
 // 选中操作选项
 const selectedOption = (data) => {
   closeAllPopup()
@@ -125,6 +161,12 @@ const selectedOption = (data) => {
     case 'couponOption':
       couponOptionPopup.value.isShow = true
       break
+    case 'batchOption':
+      batchOptionPopup.value.isShow = true
+      break
+    case 'pickUpOrderOption':
+      batchOptionPopup.value.isShow = true
+      break
   }
   currentEditOption.value = data
 }
@@ -133,6 +175,12 @@ const closeAllPopup = () => {
   weightModifyOptionPopup.value.isShow = false
   priceAdjustmentOptionPopup.value.isShow = false
   couponOptionPopup.value.isShow = false
+  batchOptionPopup.value.isShow = false
+}
+
+// 初始化选中操作选项
+const initOptionSelected = () => {
+  currentEditOption.value = null
 }
 
 // 修改重量
@@ -154,6 +202,42 @@ const priceAdjustmentComplete = (data) => {
 
 const couponComplete = (data) => {
   couponOptionPopup.value.isShow = false
+}
+
+// 打印功能
+const printOperate = () => {
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>Electron HTML String</title>
+      <style>
+        body {
+          background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+          font-family: Arial, sans-serif;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          margin: 0;
+        }
+        .content {
+          background: white;
+          padding: 2rem;
+          border-radius: 10px;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+      </style>
+    </head>
+    <body>
+      <div class="content">
+        <h1>Hello from HTML String!</h1>
+        <p>Window created at ${new Date().toLocaleString()}</p>
+      </div>
+    </body>
+    </html>`
+  window.electronAPI.print(htmlContent)
 }
 </script>
 
@@ -267,5 +351,24 @@ const couponComplete = (data) => {
       zoom: 0.75;
     }
   }
+}
+
+.pickup-order-title {
+  font-size: 16px;
+  display: flex;
+  align-items: flex-end;
+  color: var(--font-increase-color);
+  .tag {
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--font-activation-color);
+    margin-left: 5px;
+  }
+}
+.pickup-order-print-but {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  user-select: none;
 }
 </style>
