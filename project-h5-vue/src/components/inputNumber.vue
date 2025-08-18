@@ -68,9 +68,9 @@ const completeInput = (e) => {
 
 const numberModify = (type) => {
   let modelValue = 0
-  if (type == 'add') {
+  if (type === 'add') {
     modelValue = Number.parseFloat(props.modelValue) + 1
-  } else if (type == 'sub') {
+  } else if (type === 'sub') {
     modelValue = Number.parseFloat(props.modelValue) - 1
     if (modelValue <= 0) {
       modelValue = 0

@@ -152,7 +152,7 @@ const inputKeypad = (data) => {
   } else {
     let modelValue = props.modelValue
     if (data.keyValue === 0) {
-      if (modelValue.length == 1 && modelValue === '0') return
+      if (modelValue.length === 1 && modelValue === '0') return
     }
     if (data.keyValue === '.') {
       if (modelValue.includes('.')) return
