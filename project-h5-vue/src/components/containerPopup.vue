@@ -30,7 +30,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, onBeforeUnmount, defineExpose, nextTick, watch } from 'vue'
+import { ref, reactive, defineExpose } from 'vue'
 
 const props = defineProps({
   containerWidth: {

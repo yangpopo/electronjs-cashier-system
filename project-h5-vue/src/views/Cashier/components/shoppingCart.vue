@@ -27,7 +27,11 @@
       </dl>
       <div class="settlement-but" @click="checkout">结账(Ent)</div>
     </div>
-    <shoppingCartPaymentPopup ref="shoppingCartPaymentPopupRef" @cancel="paymentCancel" />
+    <shoppingCartPaymentPopup
+      ref="shoppingCartPaymentPopupRef"
+      @cancel="paymentCancel"
+      @closePopup="closeShoppingCartPaymentPopup"
+    />
   </div>
 </template>
 
@@ -44,12 +48,18 @@ const eventKey = (event) => {
     event.preventDefault()
     if (!shoppingCartPaymentPopupRef.value.isShow) {
       shoppingCartPaymentPopupRef.value.isShow = true
+      window.removeEventListener('keydown', eventKey)
     }
   }
 }
 
 const checkout = () => {
   shoppingCartPaymentPopupRef.value.isShow = true
+}
+
+// 支付弹窗关闭-->重新监听键盘事件
+const closeShoppingCartPaymentPopup = () => {
+  window.addEventListener('keydown', eventKey)
 }
 onMounted(() => {
   window.addEventListener('keydown', eventKey)

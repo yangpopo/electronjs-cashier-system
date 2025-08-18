@@ -1,20 +1,33 @@
 <template>
   <div class="numeral-keypad" :style="{ '--titleWidth': props.titleWidth + 'px' }">
-    <div
-      class="keypad"
-      :class="{ confirm: keypad.keyValue == '确定' }"
-      :style="{ 'grid-column': keypad.column, 'grid-row': keypad.row }"
-      v-for="keypad in keypadData"
-      :key="keypad.keyValue"
-      @click="inputKeypad(keypad)"
-    >
-      {{ keypad.keyName }}
+    <div class="expand-keypad-box" v-if="props.customizeKeypadData.length">
+      <div
+        class="keypad"
+        :style="{ 'grid-column': customizeKeypadItem.column, 'grid-row': customizeKeypadItem.row }"
+        v-for="customizeKeypadItem in props.customizeKeypadData"
+        :key="customizeKeypadItem.keyValue"
+        @click="customizeKeypad(customizeKeypadItem)"
+      >
+        {{ customizeKeypadItem.keyName }}
+      </div>
+    </div>
+    <div class="default-keypad-box">
+      <div
+        class="keypad"
+        :class="{ confirm: defaultKeypad.keyValue == '确定' }"
+        :style="{ 'grid-column': defaultKeypad.column, 'grid-row': defaultKeypad.row }"
+        v-for="defaultKeypad in defaultKeypadData"
+        :key="defaultKeypad.keyValue"
+        @click="inputKeypad(defaultKeypad)"
+      >
+        {{ defaultKeypad.keyName }}
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { mouseDown, mouseUp, mouseMove } from '@/public/index.js'
 
 const props = defineProps({
@@ -22,9 +35,21 @@ const props = defineProps({
     type: [String, Number],
     default: '',
   },
+  customizeKeypadData: {
+    type: [Array],
+    default: () => [],
+  },
+  confirmText: {
+    type: String,
+    default: '确定',
+  },
+  isStartEnterKeypad: {
+    type: Boolean,
+    default: false,
+  },
 })
 
-const keypadData = reactive([
+const defaultKeypadData = reactive([
   {
     keyValue: 7,
     keyName: '7',
@@ -93,7 +118,7 @@ const keypadData = reactive([
   },
   {
     keyValue: '确定',
-    keyName: '确定',
+    keyName: props.confirmText,
     column: '4',
     row: '3/5',
   },
@@ -111,7 +136,12 @@ const keypadData = reactive([
   },
 ])
 
-const emit = defineEmits(['update:modelValue', 'complete'])
+const emit = defineEmits(['update:modelValue', 'complete', 'execute'])
+
+const customizeKeypad = (data) => {
+  emit('execute', data.execute)
+}
+
 const inputKeypad = (data) => {
   if (data.keyValue === '退格') {
     emit('update:modelValue', props.modelValue.toString().slice(0, -1) || '0')
@@ -137,21 +167,43 @@ const inputKeypad = (data) => {
     } else {
       modelValue += data.keyValue.toString()
     }
-
     emit('update:modelValue', modelValue)
   }
 }
+const enterKeypad = (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    emit('complete', Number.parseFloat(props.modelValue))
+  }
+}
+
+onMounted(() => {
+  if (props.isStartEnterKeypad) {
+    window.addEventListener('keydown', enterKeypad)
+  }
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', enterKeypad)
+})
 </script>
 
 <style lang="scss" scoped>
 .numeral-keypad {
   width: 100%;
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: auto auto auto auto;
-  grid-row-gap: 5px;
-  grid-column-gap: 5px;
   padding: 10px;
+  .default-keypad-box,
+  .expand-keypad-box {
+    display: grid;
+    grid-template-columns:
+      calc(25% - 5px + (5px / 3)) calc(25% - 5px + (5px / 3)) calc(25% - 5px + (5px / 3))
+      calc(25% - 5px + (5px / 3));
+    grid-row-gap: 5px;
+    grid-column-gap: 5px;
+  }
+  .expand-keypad-box {
+    margin-bottom: 5px;
+  }
 
   .keypad {
     padding: 7px 10px;

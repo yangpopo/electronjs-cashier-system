@@ -113,8 +113,57 @@
             </dl>
           </div>
           <titleInput title="待收金额" class="title-input" :readonly="true" />
-          <titleInput title="付款金额" class="title-input" />
+          <titleInput title="付款金额" class="title-input" v-model="paymentAmount" />
           <titleInput title="找零金额" class="title-input" :readonly="true" />
+          <div class="type-title">抹零方式</div>
+          <div class="option-box">
+            <div
+              class="option-item"
+              :class="{ selected: zeroingType == 'dime' }"
+              @click="switchZeroingType('dime')"
+            >
+              抹零到角
+            </div>
+            <div
+              class="option-item"
+              :class="{ selected: zeroingType == '5cents' }"
+              @click="switchZeroingType('5cents')"
+            >
+              抹零到5角
+            </div>
+            <div
+              class="option-item"
+              :class="{ selected: zeroingType == 'chief' }"
+              @click="switchZeroingType('chief')"
+            >
+              抹零到元
+            </div>
+          </div>
+          <div class="type-title">打折方式</div>
+          <div class="option-box">
+            <div
+              class="option-item"
+              :class="{ selected: discountType == 'whole' }"
+              @click="switchDiscountType('whole')"
+            >
+              整单打折
+            </div>
+            <div
+              class="option-item"
+              :class="{ selected: discountType == 'free' }"
+              @click="switchDiscountType('free')"
+            >
+              免单
+            </div>
+          </div>
+          <div class="dividing-line"></div>
+          <numeralKeypad
+            :customizeKeypadData="customizeKeypadData"
+            confirmText="结算Ent"
+            @execute="numeralKeypadExecute"
+            @complete="completeInpstAmount"
+            v-model="paymentAmount"
+          />
         </div>
       </div>
     </div>
@@ -123,14 +172,27 @@
 
 <script setup>
 import titleInput from '@/components/titleInput.vue'
-import { ref, reactive, onMounted, onBeforeUnmount, defineExpose, defineEmits } from 'vue'
+import numeralKeypad from '@/components/numeralKeypad.vue'
+import { ref, reactive, defineExpose, defineEmits, watch } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
 const sumStore = useCashierStore()
 
-const emit = defineEmits(['cancel', 'complete'])
+const emit = defineEmits(['cancel', 'complete', 'closePopup'])
 
 const isShow = ref(false)
 defineExpose({ isShow })
+
+watch(
+  () => isShow.value,
+  (newVal) => {
+    if (newVal) {
+      window.addEventListener('keydown', eventKey)
+    } else {
+      window.removeEventListener('keydown', eventKey)
+      emit('closePopup')
+    }
+  },
+)
 
 const paymentMode = ref('F1') // 支付方式
 
@@ -139,9 +201,6 @@ const switchPaymentMode = (mode) => {
 }
 
 const eventKey = (event) => {
-  if (!isShow.value) {
-    return
-  }
   if (event.key === 'F1') {
     event.preventDefault()
     paymentMode.value = 'F1'
@@ -189,17 +248,9 @@ const eventKey = (event) => {
   }
   if (event.key === 'Escape') {
     event.preventDefault()
-    emit('cancel')
+    paymentCancel()
   }
 }
-onMounted(() => {
-  console.log('创建')
-  window.addEventListener('keydown', eventKey)
-})
-onBeforeUnmount(() => {
-  console.log('销毁')
-  window.removeEventListener('keydown', eventKey)
-})
 
 const tableData = [
   {
@@ -229,6 +280,64 @@ const isPrintInvoice = ref(true) // 是否打印发票
 const paymentCancel = () => {
   emit('cancel')
 }
+
+const zeroingType = ref('dime') // 抹零方式
+const switchZeroingType = (data) => {
+  zeroingType.value = data
+}
+const discountType = ref('whole') // 打折方式
+const switchDiscountType = (data) => {
+  discountType.value = data
+}
+
+const customizeKeypadData = reactive([
+  {
+    keyValue: '￥10',
+    keyName: '￥10',
+    column: 'auto',
+    row: 'auto',
+    execute: 'keypad10',
+  },
+  {
+    keyValue: '￥20',
+    keyName: '￥20',
+    column: 'auto',
+    row: 'auto',
+    execute: 'keypad20',
+  },
+  {
+    keyValue: '￥50',
+    keyName: '￥50',
+    column: 'auto',
+    row: 'auto',
+    execute: 'keypad50',
+  },
+  {
+    keyValue: '￥100',
+    keyName: '￥100',
+    column: 'auto',
+    row: 'auto',
+    execute: 'keypad100',
+  },
+])
+
+const paymentAmount = ref(0) // 支付金额
+
+const numeralKeypadExecute = (data) => {
+  if (data == 'keypad10') {
+    paymentAmount.value = 10
+  } else if (data == 'keypad20') {
+    paymentAmount.value = 20
+  } else if (data == 'keypad50') {
+    paymentAmount.value = 50
+  } else if (data == 'keypad100') {
+    paymentAmount.value = 100
+  }
+}
+
+const completeInpstAmount = (val) => {
+  console.log(val, '*-*-*-*-')
+}
 </script>
 
 <style lang="scss" scoped>
@@ -252,7 +361,7 @@ const paymentCancel = () => {
     background-color: var(--page-main-color);
     display: flex;
     .order-details {
-      width: 55%;
+      width: 60%;
       height: 100%;
       background-color: var(--default-background-baby-blue);
       box-sizing: border-box;
@@ -361,10 +470,10 @@ const paymentCancel = () => {
       }
     }
     .price-details {
-      width: 45%;
+      width: 40%;
       background-color: var(--page-main-color);
       box-sizing: border-box;
-      padding: 5px;
+      padding: 8px;
       .total-box {
         width: 100%;
         box-sizing: border-box;
@@ -410,6 +519,42 @@ const paymentCancel = () => {
       }
       .title-input {
         margin-bottom: 10px;
+      }
+      .type-title {
+        font-size: 14px;
+        color: var(--font-increase-color);
+        margin-bottom: 10px;
+      }
+      .option-box {
+        width: 100%;
+        display: grid;
+        grid-template-columns: calc(33.333% - 10px + 10px / 3) calc(33.333% - 10px + 10px / 3) calc(
+            33.333% - 10px + 10px / 3
+          );
+        grid-column-gap: 10px;
+        grid-row-gap: 10px;
+        color: var(--font-light-colour);
+        margin-bottom: 10px;
+        .option-item {
+          background-color: var(--default-background-grey-colour);
+          border-radius: var(--border-centre-radius);
+          border: 1px solid var(--border-default-color);
+          text-align: center;
+          padding: 6px 5px;
+          &.selected {
+            color: var(--font-activation-color);
+            border: 1px solid var(--border-activation-color);
+            background-color: var(--default-background-light-colour);
+          }
+          cursor: pointer;
+          user-select: none;
+        }
+      }
+      .dividing-line {
+        width: 100%;
+        height: 5px;
+        box-shadow: 0px -2px 4px rgba(42, 130, 228, 0.05);
+        margin-top: 30px;
       }
     }
   }

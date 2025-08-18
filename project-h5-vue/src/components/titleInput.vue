@@ -56,7 +56,6 @@ const handleInput = (e) => {
   emit('update:modelValue', e.target.value)
 }
 const completeInput = (e) => {
-  console.log('5656556')
   emit('complete')
 }
 // 聚焦input元素

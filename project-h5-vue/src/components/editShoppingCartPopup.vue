@@ -54,25 +54,20 @@ const eventWinResize = () => {
   popupSize.height = winSize.height - rect.top - 10
 }
 
-onMounted(() => {
-  window.addEventListener('resize', eventWinResize)
-})
-onBeforeUnmount(() => {
-  window.removeEventListener('resize', eventWinResize)
-})
-
 const emit = defineEmits(['popupClose'])
 
 const isShow = ref(false) // 是否显示弹出层
 // 初始化弹出层大小
 watch(
   () => isShow.value,
-  (val) => {
-    if (val) {
+  (newVal) => {
+    if (newVal) {
       nextTick(() => {
         eventWinResize() // 初始化
+        window.addEventListener('resize', eventWinResize)
       })
     } else {
+      window.removeEventListener('resize', eventWinResize)
       emit('popupClose')
     }
   },
