@@ -7,6 +7,14 @@ const router = createRouter({
     name: 'Cashier',
     component: () => import('../views/Cashier/Cashier.vue')
   }, {
+    path: '/TransactionRecord',
+    name: 'TransactionRecord',
+    component: () => import('../views/TransactionRecord/TransactionRecord.vue')
+  }, {
+    path: '/ShiftHandover',
+    name: 'ShiftHandover',
+    component: () => import('../views/ShiftHandover/ShiftHandover.vue')
+  }, {
     path: '/test',
     name: 'Test',
     component: () => import('../views/Test/Test.vue')

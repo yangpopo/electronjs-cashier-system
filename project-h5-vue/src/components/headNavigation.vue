@@ -16,12 +16,12 @@
           <img class="activation-icon" src="@/assets/image/public/cashier-01.png" alt="" />
           收银</RouterLink
         >
-        <RouterLink class="nav-item" to="/q">
+        <RouterLink class="nav-item" to="/TransactionRecord">
           <img class="default-icon" src="@/assets/image/public/backend-00.png" alt="" />
           <img class="activation-icon" src="@/assets/image/public/backend-01.png" alt="" />
           查交易</RouterLink
         >
-        <RouterLink class="nav-item" to="/w">
+        <RouterLink class="nav-item" to="/ShiftHandover">
           <img class="default-icon" src="@/assets/image/public/shift-handover-00.png" alt="" />
           <img class="activation-icon" src="@/assets/image/public/shift-handover-01.png" alt="" />
           交班</RouterLink
