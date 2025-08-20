@@ -15,7 +15,7 @@ let defaultSavePath = ''
 
 if (!isPackaged) {
   defaultSavePath = path.join(__dirname, '/MyAppFiles')
-  mainWindow.webContents.openDevTools(); // 开发环境下，打开开发者工具。
+  
 } else {
   defaultSavePath = path.join(path.dirname(app.getPath('exe')), '/MyAppFiles')
 }
@@ -89,9 +89,10 @@ const createWindow = async () => {
   // mainWindow.loadFile("./electron/index.html");
   // 3004 改为你 Vue 项目的端口号
   if (isPackaged) {
-    mainWindow.loadURL("http://192.168.0.157:5173/");
-  } else {
     mainWindow.loadFile("./electron/www/index.html");
+  } else {
+    mainWindow.webContents.openDevTools(); // 开发环境下，打开开发者工具。
+    mainWindow.loadURL("http://192.168.0.157:5173/");
   }
    
 
