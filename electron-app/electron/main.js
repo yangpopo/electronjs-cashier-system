@@ -15,11 +15,10 @@ let defaultSavePath = ''
 
 if (!isPackaged) {
   defaultSavePath = path.join(__dirname, '/MyAppFiles')
+  mainWindow.webContents.openDevTools(); // 开发环境下，打开开发者工具。
 } else {
   defaultSavePath = path.join(path.dirname(app.getPath('exe')), '/MyAppFiles')
 }
-console.log(defaultSavePath)
-
 
 protocol.registerSchemesAsPrivileged([{
   scheme: 'file',
@@ -85,15 +84,16 @@ const createWindow = async () => {
     enabled: true
   });
 
-  // 开发环境下，打开开发者工具。
-  if (!isPackaged) {
-    mainWindow.webContents.openDevTools();
-  }
 
   // 使用 loadFile 加载 electron/index.html 文件
   // mainWindow.loadFile("./electron/index.html");
   // 3004 改为你 Vue 项目的端口号
-  mainWindow.loadURL("http://192.168.0.157:5173/");
+  if (isPackaged) {
+    mainWindow.loadURL("http://192.168.0.157:5173/");
+  } else {
+    mainWindow.loadFile("./electron/www/index.html");
+  }
+   
 
 
   // 页面加载完成事件

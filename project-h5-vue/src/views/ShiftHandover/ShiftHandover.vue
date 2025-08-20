@@ -58,7 +58,7 @@ const switchQueryType = (data) => {
 
 const value = ref('')
 
-const options = [
+const options = reactive([
   {
     value: 'Option1',
     label: 'Option1',
@@ -79,7 +79,7 @@ const options = [
     value: 'Option5',
     label: 'Option5',
   },
-]
+])
 
 const disabledDate = (time) => {
   return time.getTime() > Date.now()

@@ -33,7 +33,7 @@ import { useCashierStore } from '@/stores/cashier'
 
 const sumStore = useCashierStore()
 
-const tableData = [
+const tableData = reactive([
   {
     date: '2016-05-03',
     name: 'Tom',
@@ -54,7 +54,7 @@ const tableData = [
     name: 'Tom',
     address: 'No. 189, Grove St, Los Angeles',
   },
-]
+])
 </script>
 
 <style lang="scss" scoped>

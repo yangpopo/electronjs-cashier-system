@@ -1,0 +1,22 @@
+directories:
+  output: app-build
+  buildResources: build
+asar: false
+appId: com.electronic.cashier-management-system
+productName: 收银管理系统
+copyright: Copyright © year ${author}
+files:
+  - filter:
+      - dist/**/*
+      - electron/**/*
+win:
+  icon: ./electron/static/image/cover.png
+  artifactName: ${productName}-${version}-windows-amd64.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+electronVersion: 37.2.6

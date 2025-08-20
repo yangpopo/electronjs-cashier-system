@@ -1,0 +1,9 @@
+{
+  "name": "cashier-management-system",
+  "description": "收银管理系统",
+  "author": "喵喵喵",
+  "version": "1.0.0",
+  "main": "./electron/main.js",
+  "license": "ISC",
+  "dependencies": {}
+}
