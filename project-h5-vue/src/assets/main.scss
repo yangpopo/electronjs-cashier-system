@@ -1,11 +1,23 @@
+@font-face {
+  font-family: 'MiSans-Normal';
+  src: url('@/assets/fonts/MiSans-Normal.ttf') format('ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MiSans-Bold';
+  src: url('@/assets/fonts/MiSans-Bold.ttf') format('ttf');
+  font-weight: normal;
+  font-style: normal;
+}
 body,
 textarea,
 input,
 select,
 option {
   font-size: 14px;
-  color: #333;
-  font-family: 'Hiragino Sans GB', 'Microsoft Yahei', tahoma, arial, sans-serif;
+  color: var(--font-default-color);
+  font-family: 'MiSans-Normal', 'Microsoft Yahei', tahoma, arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 h1,

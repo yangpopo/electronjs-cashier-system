@@ -96,6 +96,7 @@ const paymentCancel = () => {
     }
     .title {
       font-size: 14px;
+      font-family: 'MiSans-Bold';
       font-weight: bold;
       color: var(--font-increase-color);
       flex-shrink: 0;
@@ -129,6 +130,7 @@ const paymentCancel = () => {
   .list-title {
     width: 100%;
     font-size: 12px;
+    font-family: 'MiSans-Bold';
     font-weight: bold;
     display: flex;
     box-sizing: border-box;
@@ -172,11 +174,13 @@ const paymentCancel = () => {
     .price-total {
       dt {
         font-size: 14px;
+        font-family: 'MiSans-Bold';
         font-weight: bold;
         color: var(--font-increase-color);
         margin-bottom: 5px;
         em {
           font-size: 20px;
+          font-family: 'MiSans-Bold';
           font-weight: bold;
           font-style: normal;
         }
@@ -187,6 +191,7 @@ const paymentCancel = () => {
         font-size: 12px;
         .price {
           color: var(--warn-color);
+          font-family: 'MiSans-Bold';
           font-weight: bold;
         }
         .details-but {

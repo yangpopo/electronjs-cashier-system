@@ -17,6 +17,7 @@
       :titleWidth="80"
       v-model="weightValue"
       :readonly="operateType !== 'unitPrice'"
+      :focus="operateType === 'unitPrice'"
     />
     <titleInput
       class="title-input"
@@ -24,6 +25,7 @@
       :titleWidth="80"
       v-model="weightValue"
       :readonly="operateType !== 'discount'"
+      :focus="operateType === 'discount'"
     />
     <titleInput
       class="title-input"
@@ -31,6 +33,7 @@
       :titleWidth="80"
       v-model="weightValue"
       :readonly="operateType !== 'subtotal'"
+      :focus="operateType === 'subtotal'"
     />
     <numeralKeypad class="numeral-keypad" v-model="weightValue" @complete="completeInput" />
   </div>

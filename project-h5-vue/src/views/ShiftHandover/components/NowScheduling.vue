@@ -176,6 +176,7 @@ const sumStore = useCashierStore()
           }
           dd {
             font-size: 24px;
+            font-family: 'MiSans-Bold';
             font-weight: bold;
             color: var(--font-activation-color);
             margin-top: 5px;
@@ -219,6 +220,7 @@ const sumStore = useCashierStore()
             }
             dd {
               font-size: 18px;
+              font-family: 'MiSans-Bold';
               font-weight: bold;
               color: var(--font-increase-color);
               margin-top: 5px;
@@ -238,6 +240,7 @@ const sumStore = useCashierStore()
       width: 100%;
       text-align: center;
       font-size: 20px;
+      font-family: 'MiSans-Bold';
       font-weight: bold;
       color: var(--font-increase-color);
       margin-bottom: 20px;
@@ -253,6 +256,7 @@ const sumStore = useCashierStore()
         box-sizing: border-box;
         padding: 5px 0;
         dt {
+          font-family: 'MiSans-Bold';
           font-weight: bold;
           color: var(--font-increase-color);
         }

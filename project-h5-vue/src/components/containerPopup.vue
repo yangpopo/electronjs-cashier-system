@@ -88,6 +88,7 @@ defineExpose({ isShow })
       align-items: center;
       .left {
         font-size: 14px;
+        font-family: 'MiSans-Bold';
         font-weight: bold;
         width: 80%;
         white-space: nowrap; /* 不换行 */

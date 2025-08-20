@@ -122,6 +122,7 @@ const disabledDate = (time) => {
           color: var(--font-activation-color);
           background-color: var(--menu-default-color);
           border-radius: 50px;
+          font-family: 'MiSans-Bold';
           font-weight: bold;
         }
       }

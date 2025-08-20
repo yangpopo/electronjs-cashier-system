@@ -369,6 +369,7 @@ const completeInpstAmount = (val) => {
 
       .details-title {
         font-size: 16px;
+        font-family: 'MiSans-Bold';
         font-weight: bold;
         color: var(--font-increase-color);
         margin-bottom: 10px;
@@ -503,6 +504,7 @@ const completeInpstAmount = (val) => {
           }
           dd {
             font-size: 23px;
+            font-family: 'MiSans-Bold';
             font-weight: bold;
           }
           &.quantity {

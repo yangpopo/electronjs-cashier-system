@@ -102,6 +102,7 @@ defineExpose({ isShow })
     .title {
       width: 100%;
       font-size: 14px;
+      font-family: 'MiSans-Bold';
       font-weight: bold;
       margin-bottom: 10px;
     }

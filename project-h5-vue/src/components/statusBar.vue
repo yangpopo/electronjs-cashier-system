@@ -183,6 +183,7 @@ onMounted(() => {
       }
       .name {
         font-size: 14px;
+        font-family: 'MiSans-Bold';
         font-weight: bold;
         white-space: nowrap; /* 不换行 */
         overflow: hidden; /* 隐藏超出的内容 */
@@ -193,6 +194,7 @@ onMounted(() => {
     .staff {
       display: block;
       font-size: 14px;
+      font-family: 'MiSans-Bold';
       font-weight: bold;
       white-space: nowrap; /* 不换行 */
       overflow: hidden; /* 隐藏超出的内容 */
@@ -207,6 +209,7 @@ onMounted(() => {
       flex-shrink: 0;
       .time {
         font-size: 14px;
+        font-family: 'MiSans-Bold';
         font-weight: bold;
         margin-right: 5px;
         white-space: nowrap; /* 不换行 */

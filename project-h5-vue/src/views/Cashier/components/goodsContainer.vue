@@ -329,6 +329,7 @@ onBeforeUnmount(() => {
       height: 80px;
       cursor: pointer;
       font-size: 12px;
+      font-family: 'MiSans-Bold';
       font-weight: bold;
       .add-icon {
         margin-bottom: 5px;
@@ -370,6 +371,7 @@ onBeforeUnmount(() => {
         justify-content: space-between;
         dt {
           font-size: 12px;
+          font-family: 'MiSans-Bold';
           font-weight: bold;
           white-space: nowrap; /* 不换行 */
           overflow: hidden; /* 隐藏超出的内容 */
@@ -387,6 +389,7 @@ onBeforeUnmount(() => {
           }
           &.goods-price {
             font-size: 12px;
+            font-family: 'MiSans-Bold';
             font-weight: bold;
             color: var(--warn-color);
           }

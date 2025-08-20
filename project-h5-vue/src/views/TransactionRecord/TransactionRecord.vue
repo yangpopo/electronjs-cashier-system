@@ -284,6 +284,7 @@ const switchOrders = (data) => {
             font-size: 12px;
             span {
               font-size: 20px;
+              font-family: 'MiSans-Bold';
               font-weight: bold;
               margin-right: 5px;
             }
@@ -336,6 +337,7 @@ const switchOrders = (data) => {
             margin-bottom: 5px;
             .number {
               font-size: 16px;
+              font-family: 'MiSans-Bold';
               font-weight: bold;
             }
             .label {
@@ -391,6 +393,7 @@ const switchOrders = (data) => {
               dt {
                 text-align: right;
                 font-size: 21px;
+                font-family: 'MiSans-Bold';
                 font-weight: bold;
                 color: var(--font-increase-color);
                 margin-bottom: 5px;
@@ -414,6 +417,7 @@ const switchOrders = (data) => {
       .list-title {
         width: 100%;
         font-size: 12px;
+        font-family: 'MiSans-Bold';
         font-weight: bold;
         display: flex;
         box-sizing: border-box;

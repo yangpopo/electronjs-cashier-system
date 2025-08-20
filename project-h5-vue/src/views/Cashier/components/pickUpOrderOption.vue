@@ -214,6 +214,7 @@ onBeforeUnmount(() => {
         }
         .quantity {
           font-size: 14px;
+          font-family: 'MiSans-Bold';
           font-weight: bold;
           color: var(--warn-color);
         }

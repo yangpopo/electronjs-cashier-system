@@ -283,6 +283,7 @@ const printOperate = () => {
   position: relative;
   .title {
     font-size: 20px;
+    font-family: 'MiSans-Bold';
     font-weight: bold;
     text-align: center;
     position: relative;
@@ -326,6 +327,7 @@ const printOperate = () => {
       text-align: center;
       background-color: #fff;
       font-size: 14px;
+      font-family: 'MiSans-Bold';
       font-weight: bold;
       user-select: none;
     }

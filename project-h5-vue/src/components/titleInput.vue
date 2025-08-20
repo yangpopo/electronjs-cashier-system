@@ -17,7 +17,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, nextTick } from 'vue'
+import { ref, reactive, onMounted, nextTick, watch } from 'vue'
 import { mouseDown, mouseUp, mouseMove } from '@/public/index.js'
 
 const props = defineProps({
@@ -58,8 +58,17 @@ const handleInput = (e) => {
 const completeInput = (e) => {
   emit('complete')
 }
+
 // 聚焦input元素
 const inputObj = ref(null)
+watch(
+  () => props.focus,
+  (newVal) => {
+    if (newVal) {
+      inputObj.value.focus()
+    }
+  },
+)
 onMounted(() => {
   if (props.focus) {
     nextTick(() => {
@@ -96,6 +105,7 @@ onMounted(() => {
     width: 100%;
     height: 30px;
     font-size: 14px;
+    font-family: 'MiSans-Bold';
     font-weight: bold;
     padding: 0 10px;
     &.readonly,

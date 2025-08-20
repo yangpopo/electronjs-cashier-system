@@ -51,6 +51,7 @@ const selectedCurrentGoods = () => {
   .goods-title {
     width: 100%;
     font-size: 14px;
+    font-family: 'MiSans-Bold';
     font-weight: bold;
     display: flex;
     box-sizing: border-box;
