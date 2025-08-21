@@ -40,12 +40,16 @@ import shoppingCartGoods from '@/components/shoppingCartGoods.vue'
 import shoppingCartPaymentPopup from './shoppingCartPaymentPopup.vue'
 import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
-const sumStore = useCashierStore()
+const cashierStore = useCashierStore()
 
 const shoppingCartPaymentPopupRef = ref(null)
 const eventKey = (event) => {
   if (event.key === 'Enter') {
     event.preventDefault()
+    console.log('结账', cashierStore.settlementButEnt)
+    if (!cashierStore.settlementButEnt) {
+      return
+    }
     if (!shoppingCartPaymentPopupRef.value.isShow) {
       shoppingCartPaymentPopupRef.value.isShow = true
       window.removeEventListener('keydown', eventKey)

@@ -83,63 +83,24 @@
       </div>
     </div>
 
-    <editShoppingCartPopup
-      ref="weightModifyOptionPopup"
-      title="数量"
-      @popupClose="initOptionSelected"
-    >
-      <weightModifyOption @complete="weightModifyComplete" />
-    </editShoppingCartPopup>
+    <weightModifyOption ref="weightModifyOptionRef" @complete="weightModifyComplete" />
 
-    <editShoppingCartPopup
-      ref="priceAdjustmentOptionPopup"
-      title="改价/打折"
-      @popupClose="initOptionSelected"
-    >
-      <priceAdjustmentOption @complete="priceAdjustmentComplete" />
-    </editShoppingCartPopup>
+    <priceAdjustmentOption ref="priceAdjustmentOptionRef" @complete="priceAdjustmentComplete" />
 
-    <editShoppingCartPopup ref="couponOptionPopup" title="优惠券" @popupClose="initOptionSelected">
-      <couponOption @complete="couponComplete" />
-    </editShoppingCartPopup>
+    <couponOption ref="couponOptionRef" @complete="couponComplete" />
 
-    <editShoppingCartPopup ref="batchOptionPopup" title="批次" @popupClose="initOptionSelected">
-      <batchOption />
-    </editShoppingCartPopup>
+    <batchOption ref="batchOptionRef" @complete="batchOptionComplete" />
 
-    <containerPopup
-      ref="pickUpOrderOptionPopup"
-      containerWidth="900"
-      containerHeight="600"
-      @popupClose="initOptionSelected"
-    >
-      <template #title>
-        <div class="pickup-order-title">
-          <div class="title">取单</div>
-          <span class="tag">x2</span>
-        </div>
-      </template>
-      <template #extend
-        ><img
-          @click="printOperate"
-          class="pickup-order-print-but"
-          src="@/assets/image/public/printer-icon.png"
-          alt=""
-      /></template>
-      <template #container>
-        <pickUpOrderOption
-          @cancel="pickUpOrderCancel"
-          @delete="pickUpOrderDelete"
-          @complete="pickUpOrderComplete"
-        />
-      </template>
-    </containerPopup>
+    <pickUpOrderOption
+      ref="pickUpOrderOptionRef"
+      @cancel="pickUpOrderCancel"
+      @delete="pickUpOrderDelete"
+      @complete="pickUpOrderComplete"
+    />
   </div>
 </template>
 
 <script setup>
-import editShoppingCartPopup from '@/components/editShoppingCartPopup.vue'
-import containerPopup from '@/components/containerPopup.vue'
 import weightModifyOption from './weightModifyOption.vue' // 重量数量修改选项组件
 import priceAdjustmentOption from './priceAdjustmentOption.vue' // 改价/打折选项组件
 import pickUpOrderOption from './pickUpOrderOption.vue' // 改价/打折选项组件
@@ -153,49 +114,41 @@ const sumStore = useCashierStore()
 
 const currentEditOption = ref(null) // 当前选中的操作
 
-const weightModifyOptionPopup = ref(null) // 重量数量修改选项弹窗
-const priceAdjustmentOptionPopup = ref(null) // 重量数量修改选项弹窗
-const couponOptionPopup = ref(null) // 优惠券选项弹窗
-const batchOptionPopup = ref(null) // 优惠券选项弹窗
-const pickUpOrderOptionPopup = ref(null) // 优惠券选项弹窗
+const weightModifyOptionRef = ref(null) // 重量数量修改选项弹窗
+const priceAdjustmentOptionRef = ref(null) // 重量数量修改选项弹窗
+const couponOptionRef = ref(null) // 优惠券选项弹窗
+const batchOptionRef = ref(null) // 批次选项弹窗
+const pickUpOrderOptionRef = ref(null) // 取单选项弹窗
 // 选中操作选项
 const selectedOption = (data) => {
   closeAllPopup()
   switch (data) {
     case 'weightModifyOption':
-      weightModifyOptionPopup.value.isShow = true
+      weightModifyOptionRef.value.weightModifyOptionPopup.isShow = true
       break
     case 'priceAdjustmentOption':
-      priceAdjustmentOptionPopup.value.isShow = true
+      priceAdjustmentOptionRef.value.priceAdjustmentOptionPopup.isShow = true
       break
     case 'couponOption':
-      couponOptionPopup.value.isShow = true
+      couponOptionRef.value.couponOptionPopup.isShow = true
       break
     case 'batchOption':
-      batchOptionPopup.value.isShow = true
+      batchOptionRef.value.batchOptionPopup.isShow = true
       break
     case 'pickUpOrderOption':
-      batchOptionPopup.value.isShow = true
-      break
-    case 'registrationOption':
-      pickUpOrderOptionPopup.value.isShow = true
+      console.log('取单')
+      pickUpOrderOptionRef.value.pickUpOrderOptionPopup.isShow = true
       break
   }
   currentEditOption.value = data
 }
 
 const closeAllPopup = () => {
-  currentEditOption.value = null
-  weightModifyOptionPopup.value.isShow = false
-  priceAdjustmentOptionPopup.value.isShow = false
-  couponOptionPopup.value.isShow = false
-  batchOptionPopup.value.isShow = false
-  pickUpOrderOptionPopup.value.isShow = false
-}
-
-// 初始化选中操作选项
-const initOptionSelected = () => {
-  currentEditOption.value = null
+  weightModifyOptionRef.value.weightModifyOptionPopup.isShow = false
+  priceAdjustmentOptionRef.value.priceAdjustmentOptionPopup.isShow = false
+  couponOptionRef.value.couponOptionPopup.isShow = false
+  batchOptionRef.value.batchOptionPopup.isShow = false
+  pickUpOrderOptionRef.value.pickUpOrderOptionPopup.isShow = false
 }
 
 // 修改重量
@@ -208,30 +161,36 @@ const weightModify = (type) => {
 }
 
 const weightModifyComplete = (data) => {
-  weightModifyOptionPopup.value.isShow = false
+  currentEditOption.value = null
 }
 
 const priceAdjustmentComplete = (data) => {
-  priceAdjustmentOptionPopup.value.isShow = false
+  currentEditOption.value = null
 }
 
+const batchOptionComplete = (data) => {
+  currentEditOption.value = null
+}
 const couponComplete = (data) => {
-  couponOptionPopup.value.isShow = false
+  currentEditOption.value = null
 }
 
 const pickUpOrderCancel = () => {
   console.log('取消')
+  currentEditOption.value = null
   closeAllPopup()
 }
 // 取单删除操作
 const pickUpOrderDelete = () => {
   console.log('删除')
+  currentEditOption.value = null
   closeAllPopup()
 }
 
 // 取单完成操作
 const pickUpOrderComplete = (data) => {
   console.log('完成')
+  currentEditOption.value = null
   closeAllPopup()
 }
 
@@ -386,18 +345,6 @@ const printOperate = () => {
   }
 }
 
-.pickup-order-title {
-  font-size: 16px;
-  display: flex;
-  align-items: flex-end;
-  color: var(--font-increase-color);
-  .tag {
-    font-size: 12px;
-    font-weight: normal;
-    color: var(--font-activation-color);
-    margin-left: 5px;
-  }
-}
 .pickup-order-print-but {
   width: 20px;
   height: 20px;

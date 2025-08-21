@@ -173,7 +173,7 @@
 <script setup>
 import titleInput from '@/components/titleInput.vue'
 import numeralKeypad from '@/components/numeralKeypad.vue'
-import { ref, reactive, defineExpose, defineEmits, watch } from 'vue'
+import { ref, reactive, defineEmits, watch } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
 const sumStore = useCashierStore()
 

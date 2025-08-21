@@ -30,7 +30,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, defineExpose } from 'vue'
+import { ref, reactive } from 'vue'
 
 const props = defineProps({
   containerWidth: {
@@ -44,8 +44,6 @@ const props = defineProps({
     required: false,
   },
 })
-
-const editShoppingCartPopup = ref(null) // 弹出层容器
 
 const emit = defineEmits(['popupClose'])
 

@@ -1,48 +1,55 @@
 <template>
-  <div class="price-adjustment-option">
-    <ul class="operate-type">
-      <li :class="{ selected: operateType == 'unitPrice' }" @click="operateType = 'unitPrice'">
-        改单价(F1)
-      </li>
-      <li :class="{ selected: operateType == 'discount' }" @click="operateType = 'discount'">
-        改折扣(F2)
-      </li>
-      <li :class="{ selected: operateType == 'subtotal' }" @click="operateType = 'subtotal'">
-        改小计(F3)
-      </li>
-    </ul>
-    <titleInput
-      class="title-input"
-      title="单价"
-      :titleWidth="80"
-      v-model="weightValue"
-      :readonly="operateType !== 'unitPrice'"
-      :focus="operateType === 'unitPrice'"
-    />
-    <titleInput
-      class="title-input"
-      title="折扣"
-      :titleWidth="80"
-      v-model="weightValue"
-      :readonly="operateType !== 'discount'"
-      :focus="operateType === 'discount'"
-    />
-    <titleInput
-      class="title-input"
-      title="小计"
-      :titleWidth="80"
-      v-model="weightValue"
-      :readonly="operateType !== 'subtotal'"
-      :focus="operateType === 'subtotal'"
-    />
-    <numeralKeypad class="numeral-keypad" v-model="weightValue" @complete="completeInput" />
-  </div>
+  <editShoppingCartPopup
+    ref="priceAdjustmentOptionPopup"
+    title="改价/打折"
+    @popupClose="initOptionSelected"
+  >
+    <div class="price-adjustment-option">
+      <ul class="operate-type">
+        <li :class="{ selected: operateType == 'unitPrice' }" @click="operateType = 'unitPrice'">
+          改单价(F1)
+        </li>
+        <li :class="{ selected: operateType == 'discount' }" @click="operateType = 'discount'">
+          改折扣(F2)
+        </li>
+        <li :class="{ selected: operateType == 'subtotal' }" @click="operateType = 'subtotal'">
+          改小计(F3)
+        </li>
+      </ul>
+      <titleInput
+        class="title-input"
+        title="单价"
+        :titleWidth="80"
+        v-model="weightValue"
+        :readonly="operateType !== 'unitPrice'"
+        :focus="operateType === 'unitPrice'"
+      />
+      <titleInput
+        class="title-input"
+        title="折扣"
+        :titleWidth="80"
+        v-model="weightValue"
+        :readonly="operateType !== 'discount'"
+        :focus="operateType === 'discount'"
+      />
+      <titleInput
+        class="title-input"
+        title="小计"
+        :titleWidth="80"
+        v-model="weightValue"
+        :readonly="operateType !== 'subtotal'"
+        :focus="operateType === 'subtotal'"
+      />
+      <numeralKeypad class="numeral-keypad" v-model="weightValue" @complete="completeInput" />
+    </div>
+  </editShoppingCartPopup>
 </template>
 
 <script setup>
+import editShoppingCartPopup from '@/components/editShoppingCartPopup.vue'
 import titleInput from '@/components/titleInput.vue'
 import numeralKeypad from '@/components/numeralKeypad.vue'
-import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, onMounted, onBeforeUnmount, watchEffect } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
 const sumStore = useCashierStore()
 
@@ -52,7 +59,9 @@ const emit = defineEmits(['complete'])
 const completeInput = (data) => {
   emit('complete', data)
 }
-
+const initOptionSelected = () => {
+  emit('complete')
+}
 const operateType = ref('unitPrice')
 
 const eventKey = (event) => {
@@ -69,12 +78,19 @@ const eventKey = (event) => {
     operateType.value = 'subtotal'
   }
 }
-onMounted(() => {
-  window.addEventListener('keydown', eventKey)
+
+const priceAdjustmentOptionPopup = ref(null)
+defineExpose({ priceAdjustmentOptionPopup })
+
+watchEffect(() => {
+  if (priceAdjustmentOptionPopup.value?.isShow) {
+    window.addEventListener('keydown', eventKey)
+  } else {
+    window.removeEventListener('keydown', eventKey)
+  }
 })
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', eventKey)
-})
+onMounted(() => {})
+onBeforeUnmount(() => {})
 </script>
 
 <style lang="scss" scoped>

@@ -1,28 +1,36 @@
 <template>
-  <div class="coupon-option">
-    <titleInput
-      class="title-input"
-      title="券码"
-      :titleWidth="80"
-      v-model="weightValue"
-      placeholder="请输入优惠券码"
-      :focus="true"
-      @complete="completeInput"
-    />
-  </div>
+  <editShoppingCartPopup ref="couponOptionPopup" title="优惠券" @popupClose="initOptionSelected">
+    <div class="coupon-option">
+      <titleInput
+        class="title-input"
+        title="券码"
+        :titleWidth="80"
+        v-model="weightValue"
+        placeholder="请输入优惠券码"
+        :focus="true"
+        @complete="completeInput"
+      />
+    </div>
+  </editShoppingCartPopup>
 </template>
 
 <script setup>
+import editShoppingCartPopup from '@/components/editShoppingCartPopup.vue'
 import titleInput from '@/components/titleInput.vue'
 import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
 const sumStore = useCashierStore()
 
 const weightValue = ref('') // 重量值
+const couponOptionPopup = ref(null)
+defineExpose({ couponOptionPopup })
 
 const emit = defineEmits(['complete'])
 const completeInput = (data) => {
   emit('complete', data)
+}
+const initOptionSelected = () => {
+  emit('complete')
 }
 </script>
 
