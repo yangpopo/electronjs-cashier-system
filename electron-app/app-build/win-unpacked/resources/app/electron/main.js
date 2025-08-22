@@ -1,10 +1,12 @@
+import { autoUpdater } from 'electron-updater'
+import log from 'electron-log'
 const { app, BrowserWindow, Menu, screen, ipcMain, shell, protocol } = require('electron')
+
 const path = require("path")
 const fs = require('fs')
 const fsPromises = require('fs').promises;
 const https = require('https')
-const url = require('url')
-const net = require('net')
+
 
 // 是否是生产环境
 const isPackaged = app.isPackaged
@@ -92,7 +94,7 @@ const createWindow = async () => {
     mainWindow.loadFile("./electron/www/index.html");
   } else {
     mainWindow.webContents.openDevTools(); // 开发环境下，打开开发者工具。
-    mainWindow.loadURL("http://192.168.0.157:5173/");
+    mainWindow.loadURL("http://192.168.0.158:5173/");
   }
    
 

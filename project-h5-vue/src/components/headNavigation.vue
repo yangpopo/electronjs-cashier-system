@@ -26,7 +26,7 @@
           <img class="activation-icon" src="@/assets/image/public/shift-handover-01.png" alt="" />
           交班</RouterLink
         >
-        <RouterLink class="nav-item" to="/e">
+        <RouterLink class="nav-item" to="/Test">
           <img class="default-icon" src="@/assets/image/public/setup-00.png" alt="" />
           <img class="activation-icon" src="@/assets/image/public/setup-01.png" alt="" />
           设置</RouterLink

@@ -6,7 +6,8 @@
   "main": "./electron/main.js",
   "scripts": {
     "electron:dev": "chcp 65001 && electron .",
-    "electron:build": "electron-builder"
+    "electron:build": "electron-builder",
+    "electron:build-delta": "electron-builder --win --publish always"
   },
   "keywords": [],
   "license": "ISC",
@@ -19,6 +20,10 @@
     "appId": "com.electronic.cashier-management-system",
     "productName": "收银管理系统",
     "copyright": "Copyright © year ${author}",
+    "publish": {
+      "provider": "generic",
+      "url": "http://127.0.0.1:5500/"
+    },
     "files": [
       "dist/**/*",
       "electron/**/*"
@@ -44,5 +49,7 @@
     }
   },
   "dependencies": {
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.6.2"
   }
 }

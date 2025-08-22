@@ -11,7 +11,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   pageMountedComplete: () => ipcRenderer.send('page-mounted-complete'), // 页面加载完成事件
   getPrinterList: (callback) => {
     ipcRenderer.on('get-printer-list', (event, ...args) => callback(...args))
-  }, // 监听打印机列表事件
+  }, // 获取打印机列表事件
   removeGetPrinterList: () => {
     ipcRenderer.removeAllListeners('get-printer-list')
   }, // 移除监听打印机列表事件
@@ -19,4 +19,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   openBrowser: (url) => ipcRenderer.send('open-browser', url), // 打开浏览器事件
   downloadFile: (url, filename) => 
     ipcRenderer.invoke('download-file', { url, defaultFilename: filename }), // 下载文件事件
+  updateAppCheckForUpdates: () => ipcRenderer.send('update-app-check-for-updates'), // 检查软件更新
+  updateAppDownloadInstallationPackage: () => ipcRenderer.send('update-app-download-installation-package'), // 下载安装包
+  updateAppRestartInstallApp: () => ipcRenderer.send('update-app-restart-install-app'), // 重新启动应用程序安装app
+  updateAppMessage: (callback) => {
+    ipcRenderer.on('update-app-message', (event, ...args) => callback(...args))
+  } // 更新消息事件
 })
