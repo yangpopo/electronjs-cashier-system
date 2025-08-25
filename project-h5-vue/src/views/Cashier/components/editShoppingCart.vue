@@ -147,6 +147,7 @@ const selectedOption = (data) => {
 }
 
 const closeAllPopup = () => {
+  currentEditOption.value = null
   weightModifyOptionRef.value.weightModifyOptionPopup.isShow = false
   priceAdjustmentOptionRef.value.priceAdjustmentOptionPopup.isShow = false
   couponOptionRef.value.couponOptionPopup.isShow = false
@@ -163,20 +164,20 @@ const weightModify = (type) => {
   }
 }
 
-const weightModifyComplete = (data) => {
-  currentEditOption.value = null
-}
+// const weightModifyComplete = (data) => {
+//   currentEditOption.value = null
+// }
 
-const priceAdjustmentComplete = (data) => {
-  currentEditOption.value = null
-}
+// const priceAdjustmentComplete = (data) => {
+//   currentEditOption.value = null
+// }
 
-const batchOptionComplete = (data) => {
-  currentEditOption.value = null
-}
-const couponComplete = (data) => {
-  currentEditOption.value = null
-}
+// const batchOptionComplete = (data) => {
+//   currentEditOption.value = null
+// }
+// const couponComplete = (data) => {
+//   currentEditOption.value = null
+// }
 
 const pickUpOrderCancel = () => {
   console.log('取消')
