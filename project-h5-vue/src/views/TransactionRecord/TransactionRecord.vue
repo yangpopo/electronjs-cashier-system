@@ -247,7 +247,7 @@ const switchOrders = (data) => {
   }
   .main {
     width: 100%;
-    height: calc(100% - 85px);
+    height: calc(100% - 70px);
     box-sizing: border-box;
     padding-top: 10px;
     display: flex;
