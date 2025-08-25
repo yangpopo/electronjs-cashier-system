@@ -164,20 +164,20 @@ const weightModify = (type) => {
   }
 }
 
-// const weightModifyComplete = (data) => {
-//   currentEditOption.value = null
-// }
+const weightModifyComplete = (data) => {
+  currentEditOption.value = null
+}
 
-// const priceAdjustmentComplete = (data) => {
-//   currentEditOption.value = null
-// }
+const priceAdjustmentComplete = (data) => {
+  currentEditOption.value = null
+}
 
-// const batchOptionComplete = (data) => {
-//   currentEditOption.value = null
-// }
-// const couponComplete = (data) => {
-//   currentEditOption.value = null
-// }
+const batchOptionComplete = (data) => {
+  currentEditOption.value = null
+}
+const couponComplete = (data) => {
+  currentEditOption.value = null
+}
 
 const pickUpOrderCancel = () => {
   console.log('取消')

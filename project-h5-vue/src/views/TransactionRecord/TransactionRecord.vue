@@ -40,7 +40,7 @@
       <div class="more option">
         <el-input v-model="value" placeholder="请输入会员卡号查询" class="input-select">
           <template #prepend>
-            <el-select v-model="value" placeholder="Select" style="width: 100px">
+            <el-select v-model="value" placeholder="请选择" style="width: 100px">
               <el-option label="会员卡号" value="1" />
               <el-option label="订单单号" value="2" />
             </el-select>
