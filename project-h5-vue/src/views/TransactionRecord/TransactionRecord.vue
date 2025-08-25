@@ -247,7 +247,7 @@ const switchOrders = (data) => {
   }
   .main {
     width: 100%;
-    height: calc(100% - 65px);
+    height: calc(100% - 85px);
     box-sizing: border-box;
     padding-top: 10px;
     display: flex;
@@ -321,7 +321,7 @@ const switchOrders = (data) => {
       }
       .order-list {
         width: 100%;
-        height: calc(100% - 80px);
+        height: calc(100% - 90px);
         overflow-y: auto;
         .order-item {
           width: 100%;
