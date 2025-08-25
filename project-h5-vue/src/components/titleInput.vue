@@ -95,7 +95,7 @@ onMounted(() => {
     height: 30px;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: baseline;
     flex-shrink: 0;
   }
   .input-obj {
