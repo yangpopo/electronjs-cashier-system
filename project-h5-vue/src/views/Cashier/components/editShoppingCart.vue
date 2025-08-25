@@ -108,7 +108,7 @@ import pickUpOrderOption from './pickUpOrderOption.vue' // 改价/打折选项�
 import couponOption from './couponOption.vue' // 优惠券选项组件
 import batchOption from './batchOption.vue' // 批次选项组件
 
-import { ref, reactive, onMounted, watch } from 'vue'
+import { ref, reactive, onMounted, watch, nextTick } from 'vue'
 import { useCashierStore } from '@/stores/cashier'
 const sumStore = useCashierStore()
 
@@ -140,7 +140,10 @@ const selectedOption = (data) => {
       pickUpOrderOptionRef.value.pickUpOrderOptionPopup.isShow = true
       break
   }
-  currentEditOption.value = data
+  nextTick(() => {
+    currentEditOption.value = data
+    console.log(data, '*-***', currentEditOption.value)
+  })
 }
 
 const closeAllPopup = () => {

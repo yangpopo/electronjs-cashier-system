@@ -1,5 +1,5 @@
-import { autoUpdater } from 'electron-updater'
-import log from 'electron-log'
+const { autoUpdater } = require('electron-updater') 
+const log = require('electron-log')
 const { app, BrowserWindow, Menu, screen, ipcMain, shell, protocol } = require('electron')
 
 const path = require("path")
@@ -8,6 +8,16 @@ const fsPromises = require('fs').promises;
 const https = require('https')
 
 
+autoUpdater.autoDownload = false // 禁止自动下载
+autoUpdater.autoInstallOnAppQuit = false // 不自动安装
+// 配置日志
+autoUpdater.logger = log;
+autoUpdater.logger.transports.file.level = 'info';
+log.info('应用程序启动...');
+
+
+// 主要窗口变量声明
+let mainWindow = null
 // 是否是生产环境
 const isPackaged = app.isPackaged
 
@@ -17,7 +27,12 @@ let defaultSavePath = ''
 
 if (!isPackaged) {
   defaultSavePath = path.join(__dirname, '/MyAppFiles')
-  
+  autoUpdater.forceDevUpdateConfig = true // 强制开发模式更新配置
+  autoUpdater.updateConfigPath = path.join(__dirname, 'dev-app-update.yml') // 开发模式更新配置文件路径
+  // 开发环境下模拟生产环境行为
+  Object.defineProperty(app, 'isPackaged', {
+    get: () => true
+  });
 } else {
   defaultSavePath = path.join(path.dirname(app.getPath('exe')), '/MyAppFiles')
 }
@@ -56,7 +71,7 @@ const createWindow = async () => {
   splashWindow.show();
 
   // 主要窗口函数
-  const mainWindow = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     title: "收银管理系统", // 否则会显示在标题栏上
     frame: false, // 隐藏窗口边框和标题栏
     webPreferences: {
@@ -205,6 +220,21 @@ const createWindow = async () => {
     }
   })
 
+  // 软件更新-->检查软件更新
+  ipcMain.on('update-app-check-for-updates', (event) => {
+    autoUpdater.checkForUpdates();
+  })
+
+  // 软件更新-->重新启动应用程序安装app
+  ipcMain.on('update-app-restart-install-app', (event) => {
+    autoUpdater.quitAndInstall();
+  })
+
+
+  // 软件更新-->下载安装包
+  ipcMain.on('update-app-download-installation-package', (event) => {
+    autoUpdater.downloadUpdate();
+  })
 }
 
 
@@ -231,8 +261,18 @@ app.whenReady().then(() => {
     return new Response(fs.createReadStream(absolutePath))
   });
 
+
+  // 初始化自动更新
+  initAutoUpdater();
+
 })
 
+// 监听窗口关闭事件，并退出应用
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') {
+    app.quit();
+  }
+});
 
 // 确保目录存在，如果不存在则创建它
 async function ensureDirExists(fullPath) {
@@ -261,3 +301,79 @@ async function ensureDirExists(fullPath) {
   }
 }
 
+
+// 发送状态到渲染进程
+function sendStatusToWindow(text) {
+  if (mainWindow && mainWindow.webContents) {
+    mainWindow.webContents.send('update-app-message', text);
+  }
+}
+
+
+// 初始化自动更新
+function initAutoUpdater() {
+  // 更新事件监听
+  autoUpdater.on('checking-for-update', () => {
+    log.info('正在检查更新...');
+    sendStatusToWindow({
+      type: 'checking-for-update',
+      data: '正在检查更新...'
+    });
+  });
+
+  autoUpdater.on('update-available', (info) => {
+    log.info('可用更新:', info);
+    sendStatusToWindow({
+      type: 'update-available',
+      data: info
+    });
+  });
+
+  autoUpdater.on('update-not-available', (info) => {
+    log.info('更新不可用:', info);
+    sendStatusToWindow({
+      type: 'update-not-available',
+      data: info
+    });
+  });
+
+  autoUpdater.on('error', (err) => {
+    log.error('自动更新程序出错:', err);
+    sendStatusToWindow({
+      type: 'error',
+      data: err.message
+    });
+  });
+
+  autoUpdater.on('download-progress', (progressObj) => {
+    let logMessage = `下载速度: ${progressObj.bytesPerSecond}`;
+    logMessage = `${logMessage} - 已下载 ${progressObj.percent}%`;
+    logMessage = `${logMessage} (${progressObj.transferred}/${progressObj.total})`;
+
+    sendStatusToWindow({
+      type: 'download-progress',
+      data: {
+        percent: progressObj.percent,
+        bytesPerSecond: progressObj.bytesPerSecond,
+        transferred: progressObj.transferred,
+        total: progressObj.total
+      }
+    });
+  });
+
+  autoUpdater.on('update-downloaded', (info) => {
+    log.info('已下载完成');
+    sendStatusToWindow({
+      type: 'update-downloaded',
+      data: '已下载完成'
+    });
+    
+    // // 延迟5秒后自动安装
+    // setTimeout(() => {
+    //   autoUpdater.quitAndInstall();  
+    // }, 5000);
+  });
+
+  // 首次检查更新
+  // autoUpdater.checkForUpdatesAndNotify();
+}

@@ -1,8 +1,8 @@
-version: 1.0.1
+version: 1.0.0
 files:
   - url: 收银管理系统-1.0.0-windows-amd64.exe
-    sha512: GF9F5C8XxKhcmHXWK0tlyU6c7vhq6Ur3aW1Is9rvOjQYQ7wIh7FjjfZl9OM5BHyEcxzg6VamqDKklJqwydcy1g==
-    size: 90172829
+    sha512: VK/aGsrq+JAajJugV17NU2V3s9m3D8KCAIzVxFhr8uU1hQFJJz2DJHGRbKxl6nvzp3pfOReqThHXFk3tgJBwAw==
+    size: 100028320
 path: 收银管理系统-1.0.0-windows-amd64.exe
-sha512: GF9F5C8XxKhcmHXWK0tlyU6c7vhq6Ur3aW1Is9rvOjQYQ7wIh7FjjfZl9OM5BHyEcxzg6VamqDKklJqwydcy1g==
-releaseDate: '2025-08-22T02:13:13.884Z'
+sha512: VK/aGsrq+JAajJugV17NU2V3s9m3D8KCAIzVxFhr8uU1hQFJJz2DJHGRbKxl6nvzp3pfOReqThHXFk3tgJBwAw==
+releaseDate: '2025-08-25T02:39:16.266Z'
